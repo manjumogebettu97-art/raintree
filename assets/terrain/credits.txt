@@ -1,0 +1,18 @@
+Regional relief of the northern Western Ghats in Maharashtra
+
+Terrain Tiles from Mapzen, accessed 17 December 2026
+https://registry.opendata.aws/terrain-tiles/
+Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+Global ETOPO1 terrain data from the National Oceanic and Atmospheric Administration.
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+Contains modified ESA WorldCover data 2021 (v200), ESA WorldCover project 2021.
+https://esa-worldcover.org/en/data-access
+https://doi.org/10.5281/zenodo.7254221
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The maps use resampled and shaded relief, custom land-cover colours, illustrative
+water animation and vertically exaggerated terrain. The views show regional
+context. They do not delineate watershed boundaries, locate interventions or
+depict current field conditions. Viewpoints mark approximate areas.

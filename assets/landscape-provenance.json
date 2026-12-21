@@ -1,0 +1,62 @@
+[
+  {
+    "name": "coastal-estuary",
+    "original": "photo-coastal-estuary-original.png",
+    "variants": [
+      640,
+      1280,
+      1920
+    ],
+    "provenance": "Magnific generated photographic illustration; not a verified project photograph"
+  },
+  {
+    "name": "forest-water",
+    "original": "photo-forest-water-original.png",
+    "variants": [
+      640,
+      1280,
+      1920
+    ],
+    "provenance": "Magnific generated photographic illustration; not a verified project photograph"
+  },
+  {
+    "name": "ghats-panorama",
+    "original": "photo-ghats-panorama-original.png",
+    "variants": [
+      640,
+      1280,
+      1920
+    ],
+    "provenance": "Magnific generated photographic illustration; not a verified project photograph"
+  },
+  {
+    "name": "lateritic-plateau",
+    "original": "photo-lateritic-plateau-original.png",
+    "variants": [
+      640,
+      1280,
+      1920
+    ],
+    "provenance": "Magnific generated photographic illustration; not a verified project photograph"
+  },
+  {
+    "name": "living-watershed",
+    "original": "photo-living-watershed-original.png",
+    "variants": [
+      640,
+      1280,
+      1920
+    ],
+    "provenance": "Magnific generated photographic illustration; not a verified project photograph"
+  },
+  {
+    "name": "upper-ghats",
+    "original": "photo-upper-ghats-original.png",
+    "variants": [
+      640,
+      1280,
+      1920
+    ],
+    "provenance": "Magnific generated photographic illustration; not a verified project photograph"
+  }
+]
