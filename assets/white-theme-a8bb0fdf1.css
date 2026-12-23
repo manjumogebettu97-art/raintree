@@ -1,0 +1,383 @@
+/* Only the docked bar uses light glass. The opening inherits the film colours. */
+#app .site-header.floating {
+  background:#f6f7f6;
+  border-color:#ffffffbf;
+  box-shadow:inset 0 1px 0 #ffffffad,inset 0 -1px 0 #002d1214,0 4px 18px #002d120d;
+}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
+  #app .site-header.floating {
+    background:linear-gradient(115deg,#ffffffcb,#f6f7f6ad 56%,#eaf8eebf);
+    -webkit-backdrop-filter:blur(20px) saturate(135%);
+    backdrop-filter:blur(20px) saturate(135%);
+  }
+}
+#app .site-header.floating,
+#app .site-header.floating :is(.site-brand,.desktop-navigation a,.menu-toggle,.guide-launch) {
+  color:var(--brand);
+  text-shadow:none;
+}
+#app .site-header.floating .header-partner {
+  background:var(--sunlight,#f8f9bdde);
+  color:var(--brand);
+  border-color:#fff;
+}
+#app .site-header.floating .desktop-navigation a:hover {color:var(--river)}
+#app .site-header.floating .read-progress {background:var(--river)}
+@media (prefers-contrast:more), (prefers-reduced-transparency:reduce) {
+  #app .site-header.floating {
+    background:#f6f7f6;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
+/* Low morning light over the Ghats, above the ridge and below the navigation. */
+#beginning .front-shade::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:30%;
+  background:
+    radial-gradient(ellipse 40% 36% at 94% 63%, #fff0bf66, #ffe5ab26 48%, transparent),
+    radial-gradient(ellipse 83% 37% at 78% 62%, #fff5d939, transparent),
+    radial-gradient(ellipse 55% 38% at 0% 59%, #f6f4eb26, transparent);
+}
+#beginning[data-front-scene]:not([data-front-scene="0"]) .front-shade::before {
+  opacity:0;
+}
+@media (max-width:760px) and (max-height:735px) {
+  #beginning .front-shade::before {height:26%}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #beginning .front-shade::before {transition:opacity .8s ease}
+}
+/* Introductory photos from the Foundation deck and film (03:34 and 14:16).
+   Keep the original full-bleed panels, movement and caption positions. */
+#explore.story-doors a:first-child::before {
+  background-image:url('/raintree/assets/daylight/seedling.webp');
+  background-position:71% 50%;
+}
+#explore.story-doors a:nth-child(2)::before {
+  background-image:url('/raintree/assets/daylight/village-meeting.webp');
+  background-position:47% 50%;
+}
+#explore.story-doors a:last-child::before {
+  background-image:url('/raintree/assets/daylight/ghats-valley.webp');
+  background-position:50% 50%;
+}
+#explore.story-doors a::after {
+  --caption-shade:linear-gradient(0deg, #091b16b8, #091b1699 29%, transparent 65%);
+  background:
+    linear-gradient(145deg, #0a2117b3, #0a21174a 15%, transparent 31%),
+    var(--caption-shade);
+}
+#explore.story-doors a :is(small,strong,span) {
+  text-shadow:0 1px 5px #0419118c;
+}
+@media (max-width:760px) {
+  #explore.story-doors a::after {
+    --caption-shade:linear-gradient(0deg, #091b16b8, #091b1699 110px, transparent 245px);
+  }
+}
+@media (max-width:360px) {
+  #explore.story-doors a::after {
+    --caption-shade:linear-gradient(0deg, #091b16b8, #091b1699 130px, transparent 224px);
+  }
+}
+/* Paper surfaces only. Film, photographs and the cover retain their original colours. */
+:root {
+  --ash:#f6f7f6; --brand:#002d12; --river:#246d70; --ivory:#f6f4eb;
+  --earth:#a56e48; --gold:#ba8e44;
+  --text:var(--brand); --tide:var(--river); --quiet:#42584d; --brass:#805e2b; --hair:#163e3026;
+  --logo-pine:var(--brand); --logo-emerald:#02b056; --logo-yellow:#e3e65f;
+  --frost:linear-gradient(120deg,#ffffffdf,#eef6f1c7);
+  --tinted:linear-gradient(115deg,#faffede0,#ddf7dfb3 33%,#b8efcd85 70%,#ecf7c9b3),#ffffff58;
+  --sunlight:linear-gradient(120deg,#fbffcdbf,#e3e65f99 60%,#e7f09977),#ffffff61;
+  --float:inset 0 1px 1px #fff, inset 0 -1px 2px #02644119,0 5px 16px #10362810;
+}
+html,body,#app, #main .project-anchor, #main #water-source, #main .chapter-spread,
+#main.journey #impact, #main .basin-link, #main #basin-map, #main .phases,
+#app .inner-page, #app .inner-page .paper {background-color:var(--ash)}
+#main #place .atlas-step,#main .water-guide .field-notes button:not([data-town]){background:var(--brand)}
+#main .water-guide .velhe-picker button{color:var(--brand)}
+#main #velhe-map .velhe-sheet{background:var(--ash);color:var(--brand)}
+#main #velhe-map .velhe-sheet :is(h3,button){color:var(--brand);border-color:var(--hair)}
+#main #velhe-map .velhe-sheet button[aria-pressed=true]{color:var(--river);background:#d9ebe3}
+#main #place .scale-choice,#main #place .atlas-tools,#main .water-guide :is(.valley-mode,.layer-track,.model-controlbar){background:var(--tinted)}
+#main #place .scale-choice button[aria-pressed=true],#main .water-guide :is(.valley-mode,.layer-track) button[aria-pressed=true]{background:var(--sunlight);color:var(--brand)}
+#main .scenic-run:has(> :is(#place,.water-guide,#water-source)) {background-color:var(--ash)}
+#main #place, #main .water-guide {color:var(--brand)}
+#main .story-rail a[aria-current] i:before {border-color:var(--river)}
+/* Stop WebKit painting the offscreen map shadow over the top of the forest. */
+@media (max-width:760px) {
+  #app #main .model-poster .relief-preview,#app #main #india-map .atlas-nation img{filter:none}
+}
+#main #place{
+  background:radial-gradient(ellipse 53% 68% at 69% 48%,#dceceb,transparent 90%),var(--ash);
+}
+#main #place :is(#atlas-title,.country-story,.local-story,.atlas-facts strong,.scale-choice button){
+  color:var(--text);text-shadow:none
+}
+#main #place :is(#atlas-title em,.scale-choice button[aria-pressed=true],.scale-choice button:hover){color:var(--tide)}
+#main #place :is(.country-story p,.local-story p,.atlas-facts small,.map-info,.globe-controls span,.go-on,.route-choices small){color:var(--quiet)}
+#main #place :is(.scale-choice,.scale-choice button,.atlas-facts>div,.atlas-bottom,.route-choices a,.go-on,.map-info){border-color:var(--hair)}
+#main #place .scale-choice button[aria-pressed=true]{border-color:var(--tide)}
+#main #place .scale-choice button:after{background:var(--tide)}
+#main #place :is(.route-choices a,.go-on){background:var(--frost);color:var(--text)}
+#main #place .atlas-step,#main .water-guide .field-notes button:not([data-town]){
+  background:var(--brand);color:#fff;border-color:transparent
+}
+#main #place .atlas-step:hover,#main .water-guide .field-notes button:not([data-town]):hover{background:var(--brand)}
+#main #india-map:before,#main #india-map:after{border-color:var(--hair)}
+#main #india-map :is(.arabian-title,.bay-title,.range-sea,.local-sea){
+  color:#365d61;text-shadow:0 0 4px white
+}
+#main #india-map :is(.india-title,.local-city,.range-state) {
+  color:var(--text);text-shadow:0 0 3px white,0 0 6px white,0 0 8px white
+}
+#main #india-map .ghats-note{color:#624019;text-shadow:0 0 3px white,0 0 6px white,0 0 9px white}
+#main #india-map .map-point span,#main .water-guide .model-viewer .relief-pin span {
+  color:var(--text);background:#fbfdf9f5;border-color:#fff;
+  box-shadow:0 1px 8px #002c2030;text-shadow:none
+}
+#main #place .atlas-tools{
+  background:var(--frost);border-color:var(--hair);box-shadow:none;color:var(--text)
+}
+#main #place .atlas-tools button{background:transparent;color:var(--text);border-color:var(--hair);text-shadow:none}
+#main #place .atlas-tools button:hover{color:var(--tide)}
+#main #place .atlas-tools :is([data-atlas-action=in],[data-atlas-action=out]){background:#deece6;color:var(--text)}
+#main .water-guide {
+  --velhe-paper:var(--ash);--dim:var(--quiet);--gold:var(--brass);
+  --pane:var(--frost);--pane-shadow:var(--float);
+  background:radial-gradient(ellipse 48% 64% at 71% 50%,#e1ede6,transparent),var(--ash)
+}
+#main #basin-3d{background:radial-gradient(ellipse 48% 60% at 71% 50%,#dceeed,transparent),var(--ash)}
+#main .water-guide :is(.velhe-bar h2,.field-notes h3,.valley-mode button,.layer-track button,.layer-track i,.rain-route h3,.water-stop strong,.water-stop small){color:var(--text);text-shadow:none}
+#main .water-guide :is(.velhe-bar p,.field-notes small,.velhe-figures dd,.field-notes [data-town]){color:var(--tide)}
+#main .water-guide :is(.field-notes p,.velhe-figures,.velhe-figures dt,.water-stop p,.valley-caption,.valley-tools button,.model-error){color:var(--quiet)}
+#main .water-guide :is(.velhe-figures,.field-notes>div,.field-notes [data-town],.velhe-links,.velhe-links>*,.water-stop,.valley-caption,.valley-mode,.layer-track){border-color:var(--hair)}
+#main .water-guide :is(.velhe-links button,.velhe-links a){color:var(--ink)}
+#main .water-guide :is(.velhe-links a:first-child,.velhe-links a:hover,.velhe-links button:hover){color:var(--tide)}
+#main .water-guide .model-viewer .model-stage {background:transparent}
+#main .water-guide .model-viewer .model-stage:before{background:radial-gradient(ellipse closest-side,#1b483324,transparent)}
+#main .water-guide .model-viewer :is(.model-caption,.model-caption a,.model-caption span,.still-source) {color:var(--quiet);text-shadow:none}
+#main .water-guide .model-viewer :is(.model-caption a,.still-source){color:var(--tide)}
+#main .water-guide .model-viewer :is(.model-controlbar,.model-exit,.model-intro button) {
+  color:var(--text);border-color:var(--hair);background:var(--frost);box-shadow:var(--float);text-shadow:none
+}
+#main .water-guide .model-controlbar button {color:var(--text)}
+#main .water-guide :is(.model-controlbar,.model-topline,.layer-track,.valley-mode) button:is([aria-pressed=true],:hover) {
+  background:#deede6;color:var(--brand);box-shadow:none;border-color:transparent
+}
+#main .water-guide :is(.valley-mode,.layer-track){background:#e2ece7ba;box-shadow:none}
+#main .water-guide :is(.layer-track,.valley-mode) button[aria-pressed=true]{
+  background:#fff;color:var(--text);box-shadow:0 1px 6px #17382e18
+}
+#main .water-guide .model-viewer .relief-pin[aria-pressed=true] span{color:white;background:var(--tide);border-color:white}
+#main .water-guide .rain-route :is(p,b,button){color:var(--text)}
+#main .water-guide .water-stop button span{background:#fff;color:var(--tide);border-color:var(--hair)}
+#main .water-guide .water-stop button[aria-pressed=true] span{background:var(--tide);color:white}
+#main .water-guide .water-stop button[aria-pressed=true]{color:var(--tide);border-color:var(--tide)}
+#main .water-guide .water-stop>div{background:transparent}
+#main .water-guide .water-stop:has([aria-pressed=true]){border-color:var(--hair)}
+#main .water-guide .valley-tools button{background:#fff;border-color:var(--hair)}
+@media(max-width:760px){
+  #main #place{background:radial-gradient(ellipse 75% 42% at 50% 41%,#dfefed,transparent),var(--ash)}
+  #main #place .atlas-bottom .atlas-tools{background:transparent;border-color:var(--hair);
+  }
+  #main #place .atlas-tools [data-atlas-action=flat]{color:var(--tide)}
+  #main .water-guide,#main #basin-3d{background:var(--ash)}
+  #main .water-guide .velhe-bar{background:var(--ash)}
+  #main .water-guide dialog header h3 {color:var(--text)}
+  #main .water-guide dialog header button {
+    color:var(--text);border-color:var(--hair);background:none
+  }
+  #main .water-guide dialog :is([data-town],[data-model-action]){background:white;color:var(--text);border-color:var(--hair);box-shadow:none
+  }
+  #main .water-guide dialog [aria-pressed=true]:is([data-town],[data-model-action]){background:#d9ebe3;color:var(--text)}
+  #main .water-guide dialog .layer-track{background:none;box-shadow:none}
+  #main .water-guide dialog .layer-track button{color:var(--text);background:none;box-shadow:none
+  }
+  #main .water-guide dialog .layer-track button[aria-pressed=true]{color:var(--tide)}
+}
+#main #place:before{background:none}
+#main .water-guide:not([data-valley-mode=region]) .velhe-links a:first-child{background:#e3ede7;color:var(--text)}
+#main .water-guide .model-viewer .relief-pin[aria-pressed=true]{background:var(--tide);color:white}
+@media(min-width:761px){
+  #main #place .scale-choice{background:#e3ede9;box-shadow:none}
+  #main #place .scale-choice button[aria-pressed=true]{background:#fff;box-shadow:0 2px 6px #19342114}
+}
+@media(max-width:760px){
+  #main #velhe-3d #velhe-map .model-stage{background:var(--ash)}
+  #main #velhe-3d #velhe-map .relief-pin span{background:#fcfef9f5;color:var(--text);border-color:#fff}
+  #main #velhe-3d #velhe-map .relief-pin[aria-pressed=true] span{color:white;background:var(--tide)}
+  #main #velhe-3d #velhe-map :is(.theme-copy p,.velhe-figures dt,.velhe-figures){color:var(--quiet)}
+  #main #velhe-3d #velhe-map :is(.theme-copy small,.velhe-figures dd){color:var(--tide)}
+  #main #velhe-3d #velhe-map :is(.velhe-picker,.velhe-figures,.velhe-figures>*,.theme-copy>div){border-color:var(--hair)}
+}
+#main .story-rail,#main .story-rail a span{
+  background:var(--frost);box-shadow:var(--float);border-color:#ffffffd1;color:var(--text)
+}
+#main .story-rail a i{background:#719388;box-shadow:none}
+#main .story-rail a[aria-current] i{background:var(--tide)}
+#app .site-footer {background:var(--ash);color:var(--text)}
+#app .site-footer :is(h2,a){color:var(--text)}
+#app .site-footer :is(.eyebrow,h2 em,h3,a:hover){color:var(--tide)}
+#app .site-footer :is(.footer-top,.footer-bottom,.footer-statement a) {border-color:var(--hair)}
+#app .site-footer .footer-bottom,#app .site-footer .footer-bottom a{color:var(--quiet)}
+#app #main #place{
+  background:radial-gradient(ellipse 41% 63% at 70% 49%,#ddedd0 0%,#d3ebe2 46%,#e3f0eb88 74%,transparent 98%),var(--ash)
+}
+#main #place #india-map:before{
+  border-color:#15694e55;outline-color:#16725136;
+  box-shadow:0 0 0 3vw #fafffa34,inset 0 0 46px #438b6b12,0 0 30px #9ccdad26;
+  background:radial-gradient(closest-side,#fffffb77,transparent 84%)
+}
+#main #place #india-map:after{
+  background:repeating-conic-gradient(from -.14deg,#154e3ac4 0 .3deg,transparent .3deg 30deg),
+    repeating-conic-gradient(from -.1deg,#23684c99 0 .23deg,transparent .23deg 5deg)
+}
+#main #place #india-map .map-point i{
+  background:var(--logo-yellow);border-color:#0a4532;box-shadow:0 0 0 2px #fff,0 0 0 7px #e3e65f59
+}
+#app #main #place #india-map .map-point span,
+#app #main .water-guide .model-viewer .relief-pin[aria-pressed=true] span{
+  background:linear-gradient(150deg,#10864cfa,#035436f5);color:white;
+  border-color:#effff199;box-shadow:var(--float);
+}
+#app #main #place #india-map :is(.arabian-title,.bay-title,.range-sea,.local-sea){
+  color:#355753;text-shadow:0 0 4px #fff,0 0 9px #fff
+}
+#app #main #place .atlas-tools :is([data-atlas-action=in],[data-atlas-action=out]){background:#ffffffa6}
+#app #main .story-rail a[aria-current] i{background:var(--logo-emerald);box-shadow:0 0 0 3px #e3e65f77}
+#app #main #water-source .water-dot[aria-pressed=true],
+#app #main #water-source .cycle-select button[aria-pressed=true] span{
+  background:var(--logo-yellow);color:#153b29;border-color:var(--logo-pine)
+}
+#app #main #water-source .cycle-select button[aria-pressed=true]{color:var(--logo-pine);border-color:var(--logo-emerald)}
+@media(max-width:760px){
+  #app #main #place{
+    background:radial-gradient(ellipse 61% 27% at 50% 38%,#dcf0de,#e1f1ec 63%,transparent),var(--ash)
+  }
+  #main #place #india-map:after{
+    background:repeating-conic-gradient(from -.25deg,#2d644abb 0 .5deg,transparent .5deg 5deg)
+  }
+}
+
+/* On phones the relief and its sources come first. The selected region's
+   description and figures follow in the normal page flow. */
+@media (max-width:760px) {
+  #app #main #place {
+    background:var(--ash,#f6f7f6);
+    color:var(--brand);
+    scroll-margin-top:0;
+  }
+  #app #main #place::before {background:none}
+  #place .atlas-inside {
+    min-height:0;
+    max-width:none;
+    grid-template-columns:minmax(0,280px) minmax(0,280px);
+    justify-content:center;
+    padding:calc(var(--phone-nav) + clamp(30px,5svh,60px)) var(--phone-gutter) 24px;
+    background:radial-gradient(ellipse 67% 42% at 50% 60%,#d8ebda,#e8f3ef 53%,transparent);
+  }
+  #place .atlas-copy #atlas-title {
+    margin-bottom:22px;
+    color:var(--brand);
+  }
+  #place #atlas-title em {color:var(--river)}
+  #app #main #place .scale-choice {
+    width:min(100%,410px);
+    background:#e5ede8;
+    border:0;
+    border-radius:30px;
+    padding:4px;
+    display:grid;
+    grid-template-columns:.7fr 1.28fr 1.2fr;
+  }
+  #app #main #place .scale-choice button {
+    margin:0;
+    padding:0 2px;
+    min-height:44px;
+    font-size:clamp(12px,3.45vw,15px);
+    white-space:nowrap;
+    border:none;
+    border-radius:24px;
+    color:var(--brand);
+    background:transparent;
+  }
+  #app #main #place .scale-choice button::after {content:none}
+  #app #main #place .scale-choice button[aria-pressed=true] {
+    background:#fff;
+    color:var(--river);
+    box-shadow:0 1px 5px #002d121a;
+  }
+  #place .atlas-chart {
+    height:clamp(264px,min(110vw,52svh),510px);
+    margin:clamp(24px,4svh,42px) 0 12px;
+  }
+  #main #place #india-map::before,#main #place #india-map::after {
+    width:min(83vw,47svh,470px);
+  }
+  #place:not([data-interactive]) .atlas-nation,#place[data-flat=true] .atlas-nation {
+    width:min(95%,42svh,422px);
+  }
+  #place:not([data-interactive]) .atlas-range,#place[data-flat=true] .atlas-range {
+    width:min(80%,32svh,320px);
+  }
+  #place:not([data-interactive]) .atlas-local,#place[data-flat=true] .atlas-local {
+    width:min(100%,50svh,500px);
+  }
+  /* The old loading state reserves a row even while the controls are hidden. */
+  #app #main #place .atlas-bottom .atlas-tools {display:none!important}
+  #app #main #place .atlas-bottom .map-info {
+    grid-column:1/-1;
+    justify-self:center;
+    margin:0;
+    color:var(--river);
+    text-decoration-color:#246d7066;
+  }
+  #main #place .atlas-reading {
+    position:relative;
+    padding:clamp(36px,6svh,68px) max(var(--phone-gutter),calc(50% - 250px)) 36px;
+    background:#fff;
+    border-block:1px solid #002d1212;
+    color:var(--brand);
+  }
+  #main #place .atlas-reading :is(.country-story,.local-story) {
+    margin:0;
+    min-height:0;
+    text-align:left;
+  }
+  #main #place .atlas-reading p {
+    font:400 clamp(16px,4.4vw,19px)/1.55 var(--sans);
+    color:#294a38;
+    text-wrap:pretty;
+    margin:0;
+  }
+  #main #place .atlas-reading .atlas-facts {
+    margin:32px 0;
+    grid-template-columns:1fr 1fr;
+    color:var(--brand);
+  }
+  #main #place .atlas-reading .atlas-facts strong {
+    font-size:clamp(32px,9vw,45px);
+    color:var(--brand);
+  }
+  #main #place .atlas-reading .atlas-facts small {
+    color:#42584d;
+    font-size:14px;
+  }
+  #main #place .atlas-reading .atlas-facts>div+div {border-color:#002d1226}
+  #main #place .atlas-reading .atlas-step {background:var(--brand);color:white}
+  #main #place .atlas-reading .go-on {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:44px;
+    margin:14px auto 0;
+    font:500 14px/1.4 var(--sans);
+    color:var(--river);
+    background:none;
+  }
+}
