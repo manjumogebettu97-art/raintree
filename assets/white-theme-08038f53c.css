@@ -1,0 +1,2720 @@
+/* Only the docked bar uses light glass. The opening inherits the film colours. */
+#app .site-header.floating {
+  background:#f6f7f6;
+  border-color:#ffffffbf;
+  box-shadow:inset 0 1px 0 #ffffffad,inset 0 -1px 0 #002d1214,0 4px 18px #002d120d;
+}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
+  #app .site-header.floating {
+    background:linear-gradient(115deg,#ffffffcb,#f6f7f6ad 56%,#eaf8eebf);
+    -webkit-backdrop-filter:blur(20px) saturate(135%);
+    backdrop-filter:blur(20px) saturate(135%);
+  }
+}
+#app .site-header.floating,
+#app .site-header.floating :is(.site-brand,.desktop-navigation a,.menu-toggle,.guide-launch) {
+  color:var(--brand);
+  text-shadow:none;
+}
+#app .site-header.floating .header-partner {
+  background:var(--sunlight,#f8f9bdde);
+  color:var(--brand);
+  border-color:#fff;
+}
+#app .site-header.floating .desktop-navigation a:hover {color:var(--river)}
+#app .site-header.floating .read-progress {background:var(--river)}
+@media (prefers-contrast:more), (prefers-reduced-transparency:reduce) {
+  #app .site-header.floating {
+    background:#f6f7f6;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
+/* Low morning light over the Ghats, above the ridge and below the navigation. */
+#beginning .front-shade::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:30%;
+  background:
+    radial-gradient(ellipse 40% 36% at 94% 63%, #fff0bf66, #ffe5ab26 48%, transparent),
+    radial-gradient(ellipse 83% 37% at 78% 62%, #fff5d939, transparent),
+    radial-gradient(ellipse 55% 38% at 0% 59%, #f6f4eb26, transparent);
+}
+#beginning[data-front-scene]:not([data-front-scene="0"]) .front-shade::before {
+  opacity:0;
+}
+@media (max-width:760px) and (max-height:735px) {
+  #beginning .front-shade::before {height:26%}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #beginning .front-shade::before {transition:opacity .8s ease}
+}
+/* Introductory photos from the Foundation deck and film (03:34 and 14:16).
+   Keep the original full-bleed panels, movement and caption positions. */
+#explore.story-doors a:first-child::before {
+  background-image:url('/raintree/assets/daylight/seedling.webp');
+  background-position:71% 50%;
+}
+#explore.story-doors a:nth-child(2)::before {
+  background-image:url('/raintree/assets/daylight/village-meeting.webp');
+  background-position:47% 50%;
+}
+#explore.story-doors a:last-child::before {
+  background-image:url('/raintree/assets/daylight/ghats-valley.webp');
+  background-position:50% 50%;
+}
+#explore.story-doors a::after {
+  --caption-shade:linear-gradient(0deg, #091b16b8, #091b1699 29%, transparent 65%);
+  background:
+    linear-gradient(145deg, #0a2117b3, #0a21174a 15%, transparent 31%),
+    var(--caption-shade);
+}
+#explore.story-doors a :is(small,strong,span) {
+  text-shadow:0 1px 5px #0419118c;
+}
+@media (max-width:760px) {
+  #explore.story-doors a::after {
+    --caption-shade:linear-gradient(0deg, #091b16b8, #091b1699 110px, transparent 245px);
+  }
+}
+@media (max-width:360px) {
+  #explore.story-doors a::after {
+    --caption-shade:linear-gradient(0deg, #091b16b8, #091b1699 130px, transparent 224px);
+  }
+}
+/* Paper surfaces only. Film, photographs and the cover retain their original colours. */
+:root {
+  --ash:#f6f7f6; --brand:#002d12; --river:#246d70; --ivory:#f6f4eb;
+  --earth:#a56e48; --gold:#ba8e44;
+  --text:var(--brand); --tide:var(--river); --quiet:#42584d; --brass:#805e2b; --hair:#163e3026;
+  --logo-pine:var(--brand); --logo-emerald:#02b056; --logo-yellow:#e3e65f;
+  --frost:linear-gradient(120deg,#ffffffdf,#eef6f1c7);
+  --tinted:linear-gradient(115deg,#faffede0,#ddf7dfb3 33%,#b8efcd85 70%,#ecf7c9b3),#ffffff58;
+  --sunlight:linear-gradient(120deg,#fbffcdbf,#e3e65f99 60%,#e7f09977),#ffffff61;
+  --float:inset 0 1px 1px #fff, inset 0 -1px 2px #02644119,0 5px 16px #10362810;
+}
+html,body,#app, #main .project-anchor, #main #water-source, #main .chapter-spread,
+#main.journey #impact, #main .basin-link, #main #basin-map, #main .phases,
+#app .inner-page, #app .inner-page .paper {background-color:var(--ash)}
+#main #place .atlas-step,#main .water-guide .field-notes button:not([data-town]){background:var(--brand)}
+#main .water-guide .velhe-picker button{color:var(--brand)}
+#main #velhe-map .velhe-sheet{background:var(--ash);color:var(--brand)}
+#main #velhe-map .velhe-sheet :is(h3,button){color:var(--brand);border-color:var(--hair)}
+#main #velhe-map .velhe-sheet button[aria-pressed=true]{color:var(--river);background:#d9ebe3}
+#main #place .scale-choice,#main #place .atlas-tools,#main .water-guide :is(.valley-mode,.layer-track,.model-controlbar){background:var(--tinted)}
+#main #place .scale-choice button[aria-pressed=true],#main .water-guide :is(.valley-mode,.layer-track) button[aria-pressed=true]{background:var(--sunlight);color:var(--brand)}
+#main .scenic-run:has(> :is(#place,.water-guide,#water-source)) {background-color:var(--ash)}
+#main #place, #main .water-guide {color:var(--brand)}
+#main .story-rail a[aria-current] i:before {border-color:var(--river)}
+/* Stop WebKit painting the offscreen map shadow over the top of the forest. */
+@media (max-width:760px) {
+  #app #main .model-poster .relief-preview,#app #main #india-map .atlas-nation img{filter:none}
+}
+#main #place{
+  background:radial-gradient(ellipse 53% 68% at 69% 48%,#dceceb,transparent 90%),var(--ash);
+}
+#main #place :is(#atlas-title,.country-story,.local-story,.atlas-facts strong,.scale-choice button){
+  color:var(--text);text-shadow:none
+}
+#main #place :is(#atlas-title em,.scale-choice button[aria-pressed=true],.scale-choice button:hover){color:var(--tide)}
+#main #place :is(.country-story p,.local-story p,.atlas-facts small,.map-info,.globe-controls span,.go-on,.route-choices small){color:var(--quiet)}
+#main #place :is(.scale-choice,.scale-choice button,.atlas-facts>div,.atlas-bottom,.route-choices a,.go-on,.map-info){border-color:var(--hair)}
+#main #place .scale-choice button[aria-pressed=true]{border-color:var(--tide)}
+#main #place .scale-choice button:after{background:var(--tide)}
+#main #place :is(.route-choices a,.go-on){background:var(--frost);color:var(--text)}
+#main #place .atlas-step,#main .water-guide .field-notes button:not([data-town]){
+  background:var(--brand);color:#fff;border-color:transparent
+}
+#main #place .atlas-step:hover,#main .water-guide .field-notes button:not([data-town]):hover{background:var(--brand)}
+#main #india-map:before,#main #india-map:after{border-color:var(--hair)}
+#main #india-map :is(.arabian-title,.bay-title,.range-sea,.local-sea){
+  color:#365d61;text-shadow:0 0 4px white
+}
+#main #india-map :is(.india-title,.local-city,.range-state) {
+  color:var(--text);text-shadow:0 0 3px white,0 0 6px white,0 0 8px white
+}
+#main #india-map .ghats-note{color:#624019;text-shadow:0 0 3px white,0 0 6px white,0 0 9px white}
+#main #india-map .map-point span,#main .water-guide .model-viewer .relief-pin span {
+  color:var(--text);background:#fbfdf9f5;border-color:#fff;
+  box-shadow:0 1px 8px #002c2030;text-shadow:none
+}
+#main #place .atlas-tools{
+  background:var(--frost);border-color:var(--hair);box-shadow:none;color:var(--text)
+}
+#main #place .atlas-tools button{background:transparent;color:var(--text);border-color:var(--hair);text-shadow:none}
+#main #place .atlas-tools button:hover{color:var(--tide)}
+#main #place .atlas-tools :is([data-atlas-action=in],[data-atlas-action=out]){background:#deece6;color:var(--text)}
+#main .water-guide {
+  --velhe-paper:var(--ash);--dim:var(--quiet);--gold:var(--brass);
+  --pane:var(--frost);--pane-shadow:var(--float);
+  background:radial-gradient(ellipse 48% 64% at 71% 50%,#e1ede6,transparent),var(--ash)
+}
+#main #basin-3d{background:radial-gradient(ellipse 48% 60% at 71% 50%,#dceeed,transparent),var(--ash)}
+#main .water-guide :is(.velhe-bar h2,.field-notes h3,.valley-mode button,.layer-track button,.layer-track i,.rain-route h3,.water-stop strong,.water-stop small){color:var(--text);text-shadow:none}
+#main .water-guide :is(.velhe-bar p,.field-notes small,.velhe-figures dd,.field-notes [data-town]){color:var(--tide)}
+#main .water-guide :is(.field-notes p,.velhe-figures,.velhe-figures dt,.water-stop p,.valley-caption,.valley-tools button,.model-error){color:var(--quiet)}
+#main .water-guide :is(.velhe-figures,.field-notes>div,.field-notes [data-town],.velhe-links,.velhe-links>*,.water-stop,.valley-caption,.valley-mode,.layer-track){border-color:var(--hair)}
+#main .water-guide :is(.velhe-links button,.velhe-links a){color:var(--ink)}
+#main .water-guide :is(.velhe-links a:first-child,.velhe-links a:hover,.velhe-links button:hover){color:var(--tide)}
+#main .water-guide .model-viewer .model-stage {background:transparent}
+#main .water-guide .model-viewer .model-stage:before{background:radial-gradient(ellipse closest-side,#1b483324,transparent)}
+#main .water-guide .model-viewer :is(.model-caption,.model-caption a,.model-caption span,.still-source) {color:var(--quiet);text-shadow:none}
+#main .water-guide .model-viewer :is(.model-caption a,.still-source){color:var(--tide)}
+#main .water-guide .model-viewer :is(.model-controlbar,.model-exit,.model-intro button) {
+  color:var(--text);border-color:var(--hair);background:var(--frost);box-shadow:var(--float);text-shadow:none
+}
+#main .water-guide .model-controlbar button {color:var(--text)}
+#main .water-guide :is(.model-controlbar,.model-topline,.layer-track,.valley-mode) button:is([aria-pressed=true],:hover) {
+  background:#deede6;color:var(--brand);box-shadow:none;border-color:transparent
+}
+#main .water-guide :is(.valley-mode,.layer-track){background:#e2ece7ba;box-shadow:none}
+#main .water-guide :is(.layer-track,.valley-mode) button[aria-pressed=true]{
+  background:#fff;color:var(--text);box-shadow:0 1px 6px #17382e18
+}
+#main .water-guide .model-viewer .relief-pin[aria-pressed=true] span{color:white;background:var(--tide);border-color:white}
+#main .water-guide .rain-route :is(p,b,button){color:var(--text)}
+#main .water-guide .water-stop button span{background:#fff;color:var(--tide);border-color:var(--hair)}
+#main .water-guide .water-stop button[aria-pressed=true] span{background:var(--tide);color:white}
+#main .water-guide .water-stop button[aria-pressed=true]{color:var(--tide);border-color:var(--tide)}
+#main .water-guide .water-stop>div{background:transparent}
+#main .water-guide .water-stop:has([aria-pressed=true]){border-color:var(--hair)}
+#main .water-guide .valley-tools button{background:#fff;border-color:var(--hair)}
+@media(max-width:760px){
+  #main #place{background:radial-gradient(ellipse 75% 42% at 50% 41%,#dfefed,transparent),var(--ash)}
+  #main #place .atlas-bottom .atlas-tools{background:transparent;border-color:var(--hair);
+  }
+  #main #place .atlas-tools [data-atlas-action=flat]{color:var(--tide)}
+  #main .water-guide,#main #basin-3d{background:var(--ash)}
+  #main .water-guide .velhe-bar{background:var(--ash)}
+  #main .water-guide dialog header h3 {color:var(--text)}
+  #main .water-guide dialog header button {
+    color:var(--text);border-color:var(--hair);background:none
+  }
+  #main .water-guide dialog :is([data-town],[data-model-action]){background:white;color:var(--text);border-color:var(--hair);box-shadow:none
+  }
+  #main .water-guide dialog [aria-pressed=true]:is([data-town],[data-model-action]){background:#d9ebe3;color:var(--text)}
+  #main .water-guide dialog .layer-track{background:none;box-shadow:none}
+  #main .water-guide dialog .layer-track button{color:var(--text);background:none;box-shadow:none
+  }
+  #main .water-guide dialog .layer-track button[aria-pressed=true]{color:var(--tide)}
+}
+#main #place:before{background:none}
+#main .water-guide:not([data-valley-mode=region]) .velhe-links a:first-child{background:#e3ede7;color:var(--text)}
+#main .water-guide .model-viewer .relief-pin[aria-pressed=true]{background:var(--tide);color:white}
+@media(min-width:761px){
+  #main #place .scale-choice{background:#e3ede9;box-shadow:none}
+  #main #place .scale-choice button[aria-pressed=true]{background:#fff;box-shadow:0 2px 6px #19342114}
+}
+@media(max-width:760px){
+  #main #velhe-3d #velhe-map .model-stage{background:var(--ash)}
+  #main #velhe-3d #velhe-map .relief-pin span{background:#fcfef9f5;color:var(--text);border-color:#fff}
+  #main #velhe-3d #velhe-map .relief-pin[aria-pressed=true] span{color:white;background:var(--tide)}
+  #main #velhe-3d #velhe-map :is(.theme-copy p,.velhe-figures dt,.velhe-figures){color:var(--quiet)}
+  #main #velhe-3d #velhe-map :is(.theme-copy small,.velhe-figures dd){color:var(--tide)}
+  #main #velhe-3d #velhe-map :is(.velhe-picker,.velhe-figures,.velhe-figures>*,.theme-copy>div){border-color:var(--hair)}
+}
+#main .story-rail,#main .story-rail a span{
+  background:var(--frost);box-shadow:var(--float);border-color:#ffffffd1;color:var(--text)
+}
+#main .story-rail a i{background:#719388;box-shadow:none}
+#main .story-rail a[aria-current] i{background:var(--tide)}
+#app .site-footer {background:var(--ash);color:var(--text)}
+#app .site-footer :is(h2,a){color:var(--text)}
+#app .site-footer :is(.eyebrow,h2 em,h3,a:hover){color:var(--tide)}
+#app .site-footer :is(.footer-top,.footer-bottom,.footer-statement a) {border-color:var(--hair)}
+#app .site-footer .footer-bottom,#app .site-footer .footer-bottom a{color:var(--quiet)}
+#app #main #place{
+  background:radial-gradient(ellipse 41% 63% at 70% 49%,#ddedd0 0%,#d3ebe2 46%,#e3f0eb88 74%,transparent 98%),var(--ash)
+}
+#main #place #india-map:before{
+  border-color:#15694e55;outline-color:#16725136;
+  box-shadow:0 0 0 3vw #fafffa34,inset 0 0 46px #438b6b12,0 0 30px #9ccdad26;
+  background:radial-gradient(closest-side,#fffffb77,transparent 84%)
+}
+#main #place #india-map:after{
+  background:repeating-conic-gradient(from -.14deg,#154e3ac4 0 .3deg,transparent .3deg 30deg),
+    repeating-conic-gradient(from -.1deg,#23684c99 0 .23deg,transparent .23deg 5deg)
+}
+#main #place #india-map .map-point i{
+  background:var(--logo-yellow);border-color:#0a4532;box-shadow:0 0 0 2px #fff,0 0 0 7px #e3e65f59
+}
+#app #main #place #india-map .map-point span,
+#app #main .water-guide .model-viewer .relief-pin[aria-pressed=true] span{
+  background:linear-gradient(150deg,#10864cfa,#035436f5);color:white;
+  border-color:#effff199;box-shadow:var(--float);
+}
+#app #main #place #india-map :is(.arabian-title,.bay-title,.range-sea,.local-sea){
+  color:#355753;text-shadow:0 0 4px #fff,0 0 9px #fff
+}
+#app #main #place .atlas-tools :is([data-atlas-action=in],[data-atlas-action=out]){background:#ffffffa6}
+#app #main .story-rail a[aria-current] i{background:var(--logo-emerald);box-shadow:0 0 0 3px #e3e65f77}
+#app #main #water-source .water-dot[aria-pressed=true],
+#app #main #water-source .cycle-select button[aria-pressed=true] span{
+  background:var(--logo-yellow);color:#153b29;border-color:var(--logo-pine)
+}
+#app #main #water-source .cycle-select button[aria-pressed=true]{color:var(--logo-pine);border-color:var(--logo-emerald)}
+@media(max-width:760px){
+  #app #main #place{
+    background:radial-gradient(ellipse 61% 27% at 50% 38%,#dcf0de,#e1f1ec 63%,transparent),var(--ash)
+  }
+  #main #place #india-map:after{
+    background:repeating-conic-gradient(from -.25deg,#2d644abb 0 .5deg,transparent .5deg 5deg)
+  }
+}
+
+/* Keep zoom available without the redundant relief label and view toggle. */
+#app #main #place .atlas-tools :is(.globe-controls span,[data-atlas-action=flat]) {
+  display:none;
+}
+
+/* On phones the relief and its sources come first. The selected region's
+   description and figures follow in the normal page flow. */
+@media (max-width:760px) {
+  #app #main #place {
+    background:var(--ash,#f6f7f6);
+    color:var(--brand);
+    scroll-margin-top:0;
+  }
+  #app #main #place::before {background:none}
+  #place .atlas-inside {
+    min-height:0;
+    max-width:none;
+    grid-template-columns:minmax(0,280px) minmax(0,280px);
+    justify-content:center;
+    padding:calc(var(--phone-nav) + clamp(30px,5svh,60px)) var(--phone-gutter) 24px;
+    background:radial-gradient(ellipse 67% 42% at 50% 60%,#d8ebda,#e8f3ef 53%,transparent);
+  }
+  #place .atlas-copy #atlas-title {
+    margin-bottom:22px;
+    color:var(--brand);
+  }
+  #place #atlas-title em {color:var(--river)}
+  #app #main #place .scale-choice {
+    width:min(100%,410px);
+    background:#e5ede8;
+    border:0;
+    border-radius:30px;
+    padding:4px;
+    display:grid;
+    grid-template-columns:.7fr 1.28fr 1.2fr;
+  }
+  #app #main #place .scale-choice button {
+    margin:0;
+    padding:0 2px;
+    min-height:44px;
+    font-size:clamp(12px,3.45vw,15px);
+    white-space:nowrap;
+    border:none;
+    border-radius:24px;
+    color:var(--brand);
+    background:transparent;
+  }
+  #app #main #place .scale-choice button::after {content:none}
+  #app #main #place .scale-choice button[aria-pressed=true] {
+    background:#fff;
+    color:var(--river);
+    box-shadow:0 1px 5px #002d121a;
+  }
+  #place .atlas-chart {
+    height:clamp(264px,min(110vw,52svh),510px);
+    margin:clamp(24px,4svh,42px) 0 12px;
+  }
+  #main #place #india-map::before,#main #place #india-map::after {
+    width:min(83vw,47svh,470px);
+  }
+  #place:not([data-interactive]) .atlas-nation,#place[data-flat=true] .atlas-nation {
+    width:min(95%,42svh,422px);
+  }
+  #place:not([data-interactive]) .atlas-range,#place[data-flat=true] .atlas-range {
+    width:min(80%,32svh,320px);
+  }
+  #place:not([data-interactive]) .atlas-local,#place[data-flat=true] .atlas-local {
+    width:min(100%,50svh,500px);
+  }
+  #app #main #place .atlas-bottom {
+    display:flex;
+    grid-column:1/-1;
+    order:3;
+    width:min(100%,410px);
+    justify-self:center;
+    justify-content:space-between;
+    align-items:center;
+    padding:0;
+    min-height:44px;
+  }
+  #app #main #place .atlas-bottom .atlas-tools {
+    order:1;
+    width:auto;
+    min-height:44px;
+    padding:0;
+    border:0;
+    background:none;
+  }
+  #app #main #place .globe-controls {gap:8px}
+  #app #main #place .atlas-tools [data-atlas-action=reset] {
+    display:none;
+  }
+  #app #main #place .atlas-tools :is([data-atlas-action=in],[data-atlas-action=out]) {
+    width:44px;
+    height:44px;
+    padding:0;
+    background:#ffffffce;
+    border:1px solid #002d121a;
+    color:var(--brand);
+    font-size:21px;
+    box-shadow:0 2px 7px #002d120a;
+  }
+  #app #main #place .atlas-tools button:active {background:#dfefe5}
+  #app #main #place .atlas-bottom .map-info {
+    order:0;
+    margin:0;
+    color:var(--river);
+    text-decoration-color:#246d7066;
+  }
+  /* Fade the existing valley into the paper behind the glass. */
+  #main #place .atlas-reading {
+    position:relative;
+    padding:clamp(24px,4svh,40px) max(var(--phone-gutter),calc(50% - 250px)) 12px;
+    background:
+      linear-gradient(to bottom,var(--ash),#f6f7f6ed 22%,#f6f7f6b0 29%,#f6f7f600 43%,#f6f7f63d 60%,#edf6f1ce 89%,#e9f4ef 100%),
+      url('/raintree/assets/phone/upper-ghats.webp') 50% bottom / cover no-repeat;
+    color:var(--brand);
+  }
+  #main #place .atlas-reading :is(.country-story,.local-story) {
+    margin:0;
+    min-height:0;
+    text-align:left;
+  }
+  #main #place .atlas-reading p {
+    font:400 clamp(16px,4.3vw,19px)/1.52 var(--sans);
+    color:#244636;
+    text-wrap:pretty;
+    margin:0;
+  }
+  #main #place .atlas-reading :is(.atlas-facts,.route-choices,.atlas-step) {
+    border:1px solid #ffffffcf;
+    background:linear-gradient(125deg,#fffdf1cb,#f7fffb99 55%,#ecfff1ab);
+    -webkit-backdrop-filter:blur(15px) saturate(135%);
+    backdrop-filter:blur(15px) saturate(135%);
+    box-shadow:inset 0 1px 1px #fff, inset 0 -1px 2px #fff9,
+               0 8px 22px #11392c13,0 1px 3px #11392c0d;
+  }
+  #main #place .atlas-reading :is(.atlas-facts,.route-choices) {
+    border-radius:24px;
+    margin:clamp(68px,21vw,104px) auto 20px;
+    max-width:none;
+  }
+  #main #place .atlas-reading .atlas-facts {
+    grid-template-columns:46% 54%;
+    text-align:center;
+    color:var(--brand);
+    padding:23px 0;
+    font-size:clamp(15px,4.2vw,19px);
+  }
+  #main #place .atlas-reading .atlas-facts strong {
+    font-size:clamp(32px,9.4vw,47px);
+    color:var(--brand);
+    letter-spacing:-.055em;
+  }
+  #main #place .atlas-reading .atlas-facts small {
+    color:#294a38;
+    font-size:clamp(13px,3.5vw,15px);
+    line-height:1.32;
+    text-wrap:balance;
+    max-width:17ch;
+    margin:8px auto 0;
+  }
+  #main #place .atlas-reading .atlas-facts>div {
+    padding:0 8px;
+    border-color:#123a2833;
+  }
+  #main #place .atlas-reading .route-choices {padding:2px 16px}
+  #main #place .atlas-reading .route-choices a {background:none}
+  #main #place .atlas-reading .route-choices a small {opacity:1;color:#385444}
+  #main #place .atlas-reading .route-choices a:first-child {border:0}
+  #main #place .atlas-reading .route-choices img {border-radius:12px}
+  #main #place .atlas-reading .atlas-step {
+    background:linear-gradient(115deg,#fbffcde0,#e8f18dcf 46%,#a3edbcce);
+    color:var(--brand);
+    min-height:50px;
+    font-size:15px;
+    font-weight:500;
+  }
+  #main #place .atlas-reading .atlas-step:active {
+    box-shadow:inset 0 2px 6px #123a2829;
+  }
+  #main #place .atlas-reading .go-on {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:44px;
+    width:fit-content;
+    padding:0 20px;
+    margin:10px auto 0;
+    font:500 14px/1.4 var(--sans);
+    color:var(--river);
+    background:linear-gradient(125deg,#ffffffde,#f9fff1b3);
+    border:1px solid #fffd;
+    border-radius:30px;
+    box-shadow:var(--float);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+  }
+}
+
+/* Keep map labels aligned with the relief while the camera is unavailable. */
+#place:not([data-interactive]) .atlas-chart > :is(.atlas-nation,.atlas-range,.atlas-local):not([inert]) {
+  transform-origin:center;
+  scale:var(--map-zoom,1);
+}
+/* Crop only enlarged maps so neither relief nor labels cover the tabs. */
+#place[data-zoomed] .atlas-chart {clip-path:inset(0 -8vw)}
+#place .atlas-tools button {touch-action:manipulation}
+@media (max-width:760px) and (max-height:650px) {
+  #place .atlas-inside {padding-block:calc(var(--phone-nav) + 15px) 12px}
+  #place .atlas-copy #atlas-title {margin-bottom:12px}
+  #place .atlas-chart {height:min(49svh,100vw);margin-block:12px}
+}
+
+/* One coordinate system for the painting, interactive names and water paths. */
+#main #water-source {
+  --focus-x:12%;
+  --focus-y:51%;
+}
+#main #water-source[data-cycle="1"] {--focus-x:24%;--focus-y:24%}
+#main #water-source[data-cycle="2"] {--focus-x:68%;--focus-y:54%}
+#main #water-source .water-art {
+  width:100%;max-width:none;aspect-ratio:1;
+  border-radius:clamp(16px,2vw,32px);
+  box-shadow:0 10px 26px -17px #1b483f40;
+}
+#main #water-source .water-art :is(img,svg) {inset:0;width:100%;height:100%}
+#water-source .sea-air {stroke-dasharray:none;filter:drop-shadow(0 1px 3px #1749538a)}
+#water-source .sea-air .air-guide {stroke-width:5;opacity:.68;animation:none}
+#water-source .sea-air .air-light {stroke-dasharray:15 61;stroke-width:5}
+#water-source .ridge-shower {opacity:.55;stroke-width:2}
+#water-source[data-cycle="1"] .ridge-shower {opacity:1;stroke-width:2.8}
+#water-source:not([data-cycle="0"]) .sea-air {opacity:.2}
+#water-source:not([data-cycle="2"]) .river-ink {opacity:.55}
+#water-source .river-ink.other-river {opacity:.08}
+#water-source .water-dot {
+  background:#083532aa;color:white;
+  width:clamp(26px,2.3vw,36px);height:auto;aspect-ratio:1;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+#water-source .water-dot::after {content:'';position:absolute;inset:-9px}
+#water-source .river-target {
+  display:grid;place-items:center;z-index:1;
+  padding:0;width:auto;height:44px;
+  font:500 clamp(13px,1vw,18px)/1.2 var(--sans);
+}
+/* Keep the names on the map legible without covering the terrain. */
+#water-source .river-target span {
+  padding:3px 6px;
+  color:#082e2d;
+  text-shadow:0 0 2px white,0 0 4px #fff,0 0 8px #fff,0 0 12px #fff;
+}
+#water-source .river-target[aria-pressed=true] span {
+  color:#07312c;
+  background:#fff4c6ed;
+  border-radius:6px;
+  text-shadow:none;
+}
+
+/* Restore the chapter's original sliding underline and numbered steps. */
+#main #water-source .cycle-select {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+}
+#main #water-source .cycle-select::after {background:var(--logo-emerald,#02b056)}
+#app #main #water-source .cycle-select button {
+  min-height:46px;gap:8px;padding:6px 0 12px;
+  font:500 clamp(16px,1.16vw,22px)/1.25 var(--sans);
+  color:var(--brand);border:0;
+}
+#main #water-source .cycle-select button span {
+  width:26px;height:26px;background:#ffffff82;color:var(--brand);
+  border:1px solid #09361835;font-size:13px;
+}
+#main #water-source .trace-options button {min-height:44px}
+#main #water-source .water-explanation>a {display:inline-flex;align-items:center;min-height:42px;color:var(--river)}
+@media (min-width:841px) {
+  #main #water-source {
+    display:grid;grid-template-columns:minmax(0,40fr) minmax(0,54fr);
+    column-gap:6%;grid-template-rows:auto auto;align-items:center;align-content:center;
+    padding:clamp(98px,12svh,142px) 6vw clamp(22px,4svh,60px);
+    max-width:min(2000px,calc(100svh * 1.85 + 160px));margin-inline:auto;
+  }
+  #main #water-source .water-diagram {grid-area:1/2/3/3;width:min(100%,82svh);justify-self:center}
+  #main #water-source .water-head {grid-area:1/1;align-self:end;margin-bottom:clamp(22px,3.7svh,44px)}
+  #main #water-source .water-head h2 {font-size:clamp(40px,min(4.45vw,7.8svh),88px);text-wrap:balance;line-height:1.04}
+  #main #water-source .water-head .eyebrow {font-size:clamp(10px,.8vw,15px);margin-bottom:16px}
+  #main #water-source .water-explanation {grid-area:2/1;align-self:start}
+  #main #water-source .cycle-text {min-height:0;margin:clamp(18px,3.2svh,36px) 0}
+  #main #water-source .cycle-text h3 {font-size:clamp(24px,2.1vw,38px);margin-bottom:10px}
+  #main #water-source .cycle-text p {font-size:clamp(16px,min(1.18vw,2.3svh),21px);line-height:1.53;max-width:48ch;text-wrap:pretty}
+  #main #water-source .trace-options {margin:0 0 12px}
+}
+@media (max-width:840px) {
+  /* Reserve header clearance when pinned, without a header-sized blank gap. */
+  #main #water-source {
+    scroll-margin-top:var(--phone-nav,80px);
+    --max-half:min(265px,25svh);
+    background-image:linear-gradient(#e9f4ef,transparent 76px);
+    display:block;padding:18px max(16px,4vw,50% - var(--max-half)) 32px;
+    max-width:none;min-height:0;align-content:start;
+  }
+  #main #water-source .water-head {margin:0 4px clamp(15px,2.3svh,24px)}
+  #main #water-source .water-head .eyebrow {margin-bottom:9px;font-size:clamp(10px,2.75vw,12px);letter-spacing:.12em}
+  #main #water-source .water-head h2 {font-size:clamp(30px,8.6vw,45px);line-height:1.05;text-wrap:balance}
+  #main #water-source .water-art {margin:0 auto}
+  #main #water-source .water-explanation {margin:0 4px}
+  #main #water-source .cycle-select {margin:10px 0 0}
+  #app #main #water-source .cycle-select button {font-size:15px;gap:6px;padding:8px 0 10px}
+  #main #water-source .cycle-select button span {width:22px;height:22px;font-size:12px}
+  #main #water-source .cycle-text {margin:clamp(16px,2.2svh,22px) 0 18px;min-height:0}
+  #main #water-source .cycle-text h3 {font-size:clamp(22px,5.8vw,29px);margin-bottom:8px}
+  #main #water-source .cycle-text p {font-size:16px;line-height:1.48;text-wrap:pretty}
+  #main #water-source .trace-options {padding-top:16px;margin:0 0 9px;border-top:1px solid #173d321c}
+  #main #water-source .trace-options p {font-size:14px;margin-bottom:10px}
+  #main #water-source .trace-options>div {display:grid;grid-template-columns:1.12fr 1fr .95fr}
+  #main #water-source .trace-options button {min-height:44px;padding-inline:3px}
+  #main #water-source .river-target {font-size:clamp(12px,3.25vw,15px)}
+}
+@media (max-width:840px) and (max-height:715px) {
+  #main #water-source {padding-top:14px;--max-half:23.5svh}
+  #main #water-source .water-head {margin-bottom:12px}
+  #main #water-source .water-head h2 {font-size:29px}
+  #main #water-source .water-head .eyebrow {margin-bottom:7px}
+  #main #water-source .cycle-text {margin-top:12px}
+  #main #water-source .cycle-text h3 {margin-bottom:5px}
+  #main #water-source .cycle-text p {font-size:15px;line-height:1.4}
+  #main #water-source .cycle-select {margin-top:2px}
+  #main #water-source .cycle-select button span {width:20px;height:20px}
+  #app #main #water-source .cycle-select button {font-size:14px;gap:4px}
+}
+
+@media (max-width:840px) and (max-height:605px) {
+  #main #water-source {padding-top:11px;--max-half:23svh}
+  #main #water-source .water-head .eyebrow {margin-bottom:6px}
+  #main #water-source .water-head h2 {font-size:clamp(20px,3.9svh,24px)}
+  #main #water-source .cycle-text {margin-top:10px}
+  #main #water-source .cycle-text h3 {font-size:20px}
+  #main #water-source .cycle-text p {font-size:14px}
+}
+
+/* Who we are. The community still is from the Foundation film at 11:22.5. */
+#main #water.rain-explore::before {content:none}
+#main #who {
+  display:grid;
+  grid-template-columns:minmax(0,41fr) minmax(0,53fr);
+  gap:6%;
+  align-items:center;
+  min-height:clamp(470px,40vw,730px);
+  padding:clamp(72px,6vw,112px) max(6vw,50% - 850px);
+  padding-top:clamp(104px,8vw,124px);
+  background:#fff;
+  color:var(--brand);
+  text-align:left;
+  scroll-margin-top:92px;
+}
+#who .family-hills {
+  display:block;
+  inset:0 0 0 auto;
+  width:61%;
+  overflow:hidden;
+}
+#who .family-hills::after {
+  background:linear-gradient(90deg,#fff 2%,#ffffffed 9%,#ffffff99 18%,#ffffff26 30%,transparent 41%);
+}
+#who .family-hills img {object-position:48% 0%}
+#who .family-heading {grid-area:1/1}
+#who #who-title {
+  display:flex;align-items:center;gap:12px;
+  margin:0 0 clamp(16px,1.4vw,24px);
+  color:var(--brand);
+  font:400 clamp(40px,3.7vw,68px)/1.06 var(--sans);
+  letter-spacing:-.055em;
+}
+#who #who-title span {
+  font:500 clamp(13px,1vw,17px)/1 var(--sans);
+  letter-spacing:.04em;
+  color:#086036;
+  padding:0 12px 0 0;
+  border-right:1px solid #08603642;
+  line-height:1.55;
+}
+#who .family-heading p {
+  margin:0;max-width:42ch;
+  font:400 clamp(18px,1.42vw,25px)/1.5 var(--sans);
+  letter-spacing:-.015em;text-wrap:pretty;color:#163f2c;
+}
+#who .family-heading p em {color:#006a39;letter-spacing:inherit}
+#who .family-heading .family-link {
+  min-height:46px;margin:clamp(20px,1.75vw,30px) 0 0;
+  padding:12px 23px;
+  color:var(--brand);
+  background:linear-gradient(118deg,#f8ffcbeb,#e3e65fc9 35%,#87ecafca);
+  border:1px solid #ffffffde;
+  box-shadow:inset 0 1px 1px #ffffffd9,inset 0 -1px 2px #094d2412,0 5px 16px #00361810;
+  font-size:clamp(14px,1vw,18px);
+}
+#who .family-link:focus-visible {outline:3px solid #00552a;outline-offset:3px}
+@media (hover:hover) {
+  #who .family-heading .family-link:hover {background:#f1ffe8;border-color:#7ac69f}
+}
+@media (max-width:800px) {
+  #main #who {
+    --photo-height:clamp(260px,80vw,480px);
+    display:block;
+    min-height:0;
+    padding:calc(var(--photo-height) * .82) 0 0;
+    scroll-margin-top:calc(var(--phone-nav,92px) - 14px);
+  }
+  #who .family-hills {
+    width:100%;
+    height:var(--photo-height);
+  }
+  #who .family-hills::after {
+    background:linear-gradient(180deg,transparent 42%,#ffffff19 53%,#ffffff80 67%,#ffffffe6 82%,#fff 100%);
+  }
+  #who .family-hills img {object-position:54% 18%}
+  #who .family-heading {
+    max-width:560px;
+    margin-inline:auto;
+    padding:0 calc(14px + clamp(20px,5.2vw,32px)) clamp(28px,8vw,42px);
+  }
+  #who #who-title {font-size:clamp(29px,8.1vw,46px)}
+  #who #who-title span {font-size:12px}
+  #who .family-heading p {font-size:clamp(16px,4vw,19px);letter-spacing:normal}
+  #who .family-heading .family-link {padding-inline:18px}
+}
+@media (max-width:360px) {
+  #who .family-heading {padding-inline:30px}
+}
+
+/* What we do — green glass over the active film or field photograph. */
+#main #what {
+  --pine:var(--brand,#002d12);
+  --glass-edge:inset 0 1px 1px #ffffffd9,inset 0 -1px 2px #094d2412,0 5px 16px #00361810;
+  background:linear-gradient(132deg,#9dd3af,#d7f0cf);
+  color:var(--pine);
+}
+#main #what::after {
+  background:linear-gradient(108deg,#02b056ac 0%,#76c04e3d 46%,#02b05609 78%),
+             linear-gradient(0deg,#00462563,transparent 38%);
+}
+#what .purpose-copy {
+  width:min(52%,710px);max-width:none;
+  padding:clamp(28px,3vw,52px);
+  border-radius:clamp(26px,2.7vw,46px);
+  color:var(--pine);
+  background:linear-gradient(130deg,#f2ffefee,#dbf9e7d9 51%,#d1f4d7cc);
+  border:1px solid #ffffffb8;
+  box-shadow:inset 0 1px 1px #fff,0 18px 46px #03362221;
+  -webkit-backdrop-filter:blur(24px) saturate(125%);
+  backdrop-filter:blur(24px) saturate(125%);
+}
+#what .purpose-copy .eyebrow {background:none;color:#086036;margin:0 0 14px}
+#what .purpose-copy h2 {font-size:clamp(40px,3.7vw,68px);color:var(--pine);line-height:1.06}
+#what .purpose-copy h2 em {color:#006a39}
+#what .purpose-copy p:not(.eyebrow) {
+  color:#163f2c;line-height:1.5;margin-top:17px;text-wrap:pretty;
+}
+#what .return-switch {margin-top:24px;padding-top:21px;border-top:1px solid #003b1e24}
+#what .return-switch h3 {color:var(--pine)}
+#what .return-switch button {
+  background:linear-gradient(130deg,#ffffffa3,#f2fff566);
+  color:var(--pine);
+  border:1px solid #ffffffad;
+  border-radius:14px;
+  box-shadow:var(--glass-edge);
+  padding:6px 6px 10px;
+  text-align:center;
+  font-weight:500;
+}
+#what .return-switch button::after {content:none}
+#what .return-switch button img {opacity:1;outline:none;border-radius:9px;margin-bottom:9px}
+#what .return-switch button[aria-pressed=true] {
+  border-color:#08713ee0;
+  background:linear-gradient(120deg,#eff7adcc,#02b05652);
+  box-shadow:inset 0 0 0 1px #fff9,0 3px 12px #0359281a;
+}
+#what .purpose-links {margin-top:12px}
+#what .purpose-links .text-link {color:#074e2d;border-color:#064c3059}
+#what :is(.purpose-film [data-film],.model-link) {
+  color:var(--pine);border:1px solid #ffffffde;
+  box-shadow:var(--glass-edge);
+  background:linear-gradient(118deg,#f8ffcbeb,#e3e65fc9 35%,#87ecafca);
+  -webkit-backdrop-filter:blur(16px) saturate(135%);
+  backdrop-filter:blur(16px) saturate(135%);
+}
+#what .purpose-film [data-film] {
+  background:linear-gradient(120deg,#edfff2eb,#bff4d6d6);
+  box-shadow:inset 0 1px 1px #fff,0 4px 16px #002d1238;
+}
+#what .purpose-film [data-film]::before {background:#006f38}
+#what :is(a,button):focus-visible {outline:3px solid #00552a;outline-offset:3px}
+@media (hover:hover) {
+  #what .return-switch button:not([aria-pressed=true]):hover,
+  #what :is(.purpose-film [data-film],.model-link):hover {background:#f1ffe8ed;border-color:#7ac69f}
+}
+@media (min-width:761px) {
+  #main #what {padding-block:clamp(102px,12svh,164px) clamp(62px,8svh,130px)}
+  #what .purpose-film {inset:auto var(--edge) clamp(62px,8svh,130px) auto}
+  #what .return-switch button img {aspect-ratio:2.2}
+  #what .purpose-copy .return-switch p {min-height:4.5em}
+}
+@media (min-width:761px) and (max-width:1100px) {
+  #main #what {padding-inline:4vw}
+  #what .purpose-copy {width:61%;padding:24px}
+  #what .purpose-film {right:4vw}
+  #what .purpose-film [data-film] {padding-inline:14px;font-size:13px}
+  #what .return-switch>div {gap:6px}
+  #what .return-switch button {font-size:13px;padding-inline:3px}
+}
+@media (max-width:760px) {
+  #main #what {
+    padding:calc(var(--film-height) - 28px) 14px clamp(28px,5svh,48px);
+    background:radial-gradient(ellipse at 105% 49%,#76c04e59,transparent 53%),
+               linear-gradient(158deg,#f3f9eb 10%,#b5edcb 35%,#eaf6e5 94%);
+  }
+  #what .purpose-still,#main #what::after {
+    -webkit-mask-image:linear-gradient(#000 81%,transparent);
+    mask-image:linear-gradient(#000 81%,transparent);
+  }
+  #main #what::after {
+    height:var(--film-height);
+    background:linear-gradient(transparent 49%,#02b05638 72%,#02b05690 89%,#b5edcb);
+  }
+  #what .purpose-film {top:calc(var(--film-height) - 92px)}
+  #what .purpose-copy {
+    width:100%;max-width:560px;
+    padding:clamp(20px,5.2vw,32px);
+    background:linear-gradient(135deg,#f6fff2cc,#e1fae9a1 44%,#f8fff395);
+  }
+  #what .purpose-copy .eyebrow {margin-bottom:12px}
+  #what .purpose-copy h2 {font-size:clamp(29px,8.1vw,46px)}
+  #what .purpose-copy h2 em {display:inline}
+  #what .return-switch>div {gap:9px;margin-top:15px}
+  #what .return-switch button {
+    padding:6px;gap:7px;min-height:52px;text-align:left;
+    font-size:clamp(13px,3.5vw,16px);
+  }
+  #what .return-switch button img {width:clamp(30px,8.7vw,46px);margin:0}
+  #what .purpose-copy .return-switch p {min-height:4.5em}
+  #what .purpose-links {gap:14px;flex-wrap:wrap;margin-top:20px}
+}
+@media (max-width:360px) {
+  #what .purpose-copy {padding:18px 15px}
+  #what .return-switch button {font-size:12px;gap:5px;padding:4px}
+  #what .purpose-links .model-link {padding-inline:13px}
+}
+@media (prefers-reduced-transparency:reduce) {
+  #what .purpose-copy,#what .purpose-film [data-film] {background:#e0f6e6;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+
+/* Keep the gap between the film, the Velhe introduction and the terrain
+   independent of the clearance needed when following a chapter link. */
+#main #why-velhe {
+  padding-block:clamp(44px,4vw,72px) 0;
+}
+#main #why-velhe figure img {
+  aspect-ratio:1026/576;
+  object-fit:cover;
+}
+@media (max-width:760px) {
+  #main #why-velhe {
+    padding-block:clamp(28px,8vw,40px) 0;
+    scroll-margin-top:var(--phone-nav);
+    row-gap:20px;
+  }
+  #main #why-velhe h2 {margin-block:10px 18px}
+  #main #why-velhe > div > p:not(.eyebrow) {margin-bottom:14px}
+  #main #why-velhe > div > p:last-of-type {margin-bottom:6px}
+  #main #why-velhe .text-link {min-height:44px}
+  #main #why-velhe figure img {aspect-ratio:896/503}
+  #main #velhe,
+  #main #velhe .scenic-run:has(> #velhe-3d[data-valley-mode=region]),
+  #main #velhe-3d[data-valley-mode=region] {
+    scroll-margin-top:var(--phone-nav);
+  }
+  #main #velhe-3d[data-valley-mode=region] {
+    padding-top:clamp(28px,8vw,40px);
+  }
+  #main #velhe-3d[data-valley-mode=region] .velhe-bar {
+    padding-top:0;
+  }
+}
+
+/* Velhe field notes. All eight readings use the same type and figure spacing. */
+#main #velhe-3d #velhe-map .theme-copy {
+  --note-space:clamp(14px,1.3vw,22px);
+  --figure-inset:clamp(12px,1.2vw,22px);
+  --rule:1px solid rgb(22 81 60 / 14%);
+  text-align:left;
+}
+#main #velhe-3d #velhe-map .theme-copy small {
+  display:block;
+  font:550 clamp(11px,.81vw,14px)/1.4 var(--sans);
+  letter-spacing:.115em;
+  margin:0 0 10px;
+  color:#176862;
+}
+#main #velhe-3d #velhe-map .theme-copy h3 {
+  font:450 clamp(28px,2.6vw,54px)/1.1 var(--sans);
+  letter-spacing:-.044em;
+  margin:0 0 12px;
+  text-wrap:balance;
+}
+#main #velhe-3d #velhe-map .theme-copy p {
+  font:400 clamp(16px,1.16vw,21px)/1.52 var(--sans);
+  max-width:44ch;
+  margin:0;
+  text-wrap:pretty;
+  color:#304f43;
+}
+#main #velhe-3d #velhe-map .velhe-figures {
+  margin:var(--note-space) 0;
+  padding:calc(var(--figure-inset) * .86) var(--figure-inset);
+  border:0;
+  border-radius:16px;
+  background:linear-gradient(110deg,#ffffffeb,#edf7f0d9 70%,#e5f3edb8);
+  box-shadow:inset 0 0 0 1px #24513816,inset 0 2px 0 #ffffffbd,0 4px 16px #143c2810;
+  gap:4px 0;
+  font:400 clamp(13px,.94vw,16px)/1.34 var(--sans);
+  text-align:left;
+}
+#main #velhe-3d #velhe-map .velhe-figures:not(.combined) {
+  grid-template-columns:minmax(0,46fr) minmax(0,54fr);
+  position:relative;
+}
+#main #velhe-3d #velhe-map .velhe-figures:not(.combined)::after {
+  content:'';
+  position:absolute;
+  inset:var(--figure-inset) auto var(--figure-inset) 46%;
+  border-left:var(--rule);
+}
+#main #velhe-3d #velhe-map .velhe-figures:not(.combined) :first-of-type {padding-right:var(--figure-inset)}
+#main #velhe-3d #velhe-map .velhe-figures:not(.combined) :nth-of-type(2) {padding-left:var(--figure-inset)}
+#main #velhe-3d #velhe-map .velhe-figures dt {
+  color:#385649;
+  text-wrap:pretty;
+}
+#main #velhe-3d #velhe-map .velhe-figures dd {
+  color:#07583e;
+  font:500 clamp(22px,2vw,40px)/1.12 var(--sans);
+  font-variant-numeric:proportional-nums lining-nums;
+  letter-spacing:-.035em;
+  margin:0;
+}
+#main #velhe-3d #velhe-map .combined {
+  column-gap:10px;
+  padding-inline:12px;
+}
+#main #velhe-3d #velhe-map .combined dd {font-size:clamp(20px,1.6vw,32px)}
+#main #velhe-3d #velhe-map .theme-copy [data-theme-next] {
+  color:var(--brand);
+  background:linear-gradient(113deg,#f8ffca,#ecf293 38%,#adf0c6);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px #094d2414,0 4px 14px #00361812;
+  border:1px solid #fff;
+  min-height:44px;
+  margin:0;
+}
+#main #velhe-3d #velhe-map .theme-copy [data-theme-next]:hover {background:#e0f5d3}
+#main #velhe-3d #velhe-map .theme-copy [data-town] {margin-top:0;min-height:44px}
+#main #velhe-3d[data-valley-mode=region] .velhe-links {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0;
+  margin:14px 0 0;
+  padding:0;
+  border:0;
+}
+#main #velhe-3d[data-valley-mode=region] .velhe-links :is(a,button) {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px;
+  margin:0;
+  border:0;
+  min-height:44px;
+  background:none;
+  color:#115f50;
+  font:500 clamp(14px,1.02vw,18px)/1.4 var(--sans);
+  text-align:center;
+}
+#main #velhe-3d[data-valley-mode=region] .velhe-links :is(a,button):hover {
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+#main #velhe-3d[data-valley-mode=region] :is(.velhe-links>*,.theme-copy>button):focus-visible {
+  outline:2px solid #006442;
+  outline-offset:2px;
+}
+@media (min-width:761px) {
+  #main #velhe-3d #velhe-map .combined dd:nth-of-type(n+4) {
+    margin-top:5px;padding-top:9px;border-top:var(--rule);
+  }
+  #main #velhe-3d[data-valley-mode=region] .velhe-links button {
+    background:linear-gradient(var(--hair),var(--hair)) left center/1px 45% no-repeat,
+               linear-gradient(var(--hair),var(--hair)) right center/1px 45% no-repeat;
+  }
+}
+@media (min-width:841px) and (max-width:1160px), (min-width:841px) and (max-height:800px) {
+  #main #velhe-3d #velhe-map .theme-copy {--note-space:12px;--figure-inset:10px}
+  #main #velhe-3d #velhe-map .theme-copy p {font-size:15px;line-height:1.44}
+  #main #velhe-3d #velhe-map .theme-copy h3 {font-size:clamp(26px,2.4vw,34px);margin-bottom:9px}
+  #main #velhe-3d #velhe-map .velhe-figures {font-size:12px}
+  #main #velhe-3d #velhe-map .combined {padding-inline:9px;column-gap:6px}
+  #main #velhe-3d #velhe-map .theme-copy>button {font-size:13px;padding:9px 11px}
+}
+@media (max-width:760px) {
+  #main #velhe-3d #velhe-map .theme-copy {
+    --note-space:clamp(15px,2.2svh,22px);
+    --figure-inset:clamp(12px,4vw,20px);
+  }
+  #main #velhe-3d #velhe-map .theme-copy>div:not([hidden]) {
+    padding:clamp(20px,3.1svh,34px) 0;
+    border:0;
+  }
+  #main #velhe-3d[data-read-layers] #velhe-map .velhe-frame + .theme-copy>div:not([hidden]) {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  #main #velhe-3d #velhe-map .theme-copy small {margin-bottom:8px}
+  #main #velhe-3d #velhe-map .theme-copy h3 {font-size:clamp(25px,7.4vw,36px);margin-bottom:10px}
+  #main #velhe-3d #velhe-map .theme-copy p {font-size:clamp(16px,4vw,18px);line-height:1.48;max-width:48ch}
+  #main #velhe-3d #velhe-map .velhe-figures {
+    width:100%;
+    margin-bottom:0;
+    font-size:clamp(13px,3.5vw,16px);
+    max-width:none;
+  }
+  #main #velhe-3d #velhe-map .velhe-figures dd {font-size:clamp(22px,6.75vw,32px)}
+  #main #velhe-3d #velhe-map .combined {
+    padding:4px var(--figure-inset);
+    grid-template-columns:32% 1fr;
+    gap:0;
+  }
+  #main #velhe-3d #velhe-map .combined :is(dd,dt) {
+    margin:0;
+    padding:12px 0;
+    border-top:var(--rule);
+  }
+  #main #velhe-3d #velhe-map .combined :first-of-type {border-top:0}
+  #main #velhe-3d #velhe-map .combined dt {font-size:clamp(14px,3.7vw,16px);line-height:1.36}
+  #main #velhe-3d #velhe-map .combined dd {font-size:clamp(22px,6.2vw,28px)}
+  #main #velhe-3d #velhe-map .theme-copy [data-theme-next] {width:100%;min-height:48px}
+  #main #velhe-3d[data-valley-mode=region] .velhe-links {
+    grid-template-columns:1fr;
+    margin-top:18px;
+  }
+  #main #velhe-3d[data-valley-mode=region] .velhe-links :is(a,button) {
+    min-height:50px;
+    padding:12px 0;
+    font-size:15px;
+    border-bottom:1px solid var(--hair);
+  }
+  #main #velhe-3d[data-valley-mode=region] .velhe-links a:last-child {border:0}
+}
+
+/* The project film, results and basin introduction share a reading edge. */
+#main.journey :is(#projects,#impact,#shastri-film,#why-shastri) {
+  --page-edge:max(6vw,50% - 750px);
+  --pad:clamp(20px,2.25vw,42px);
+  --panel:linear-gradient(120deg,#ffffffea,#effbf4d4 56%,#dbf4e5ad);
+  --rim:inset 0 1px 1px white,inset 0 0 0 1px #005e3212,0 8px 26px #0b47240a;
+  --glass:linear-gradient(115deg,#f8ffcbf2,#ecf293ec 38%,#adf0c6ed);
+  --gap:clamp(26px,3.2vw,60px);
+}
+#main.journey :is(#projects,#impact,#shastri-film,#why-shastri) :is(.eyebrow,.fieldwork-caption>p:first-child) {
+  font:550 clamp(11px,.82vw,14px)/1.45 var(--sans);
+  letter-spacing:.13em;
+  text-wrap:balance;
+  margin:0 0 14px;
+}
+#main.journey :is(#projects,#impact,#why-shastri) :is(.eyebrow,.fieldwork-caption>p:first-child) {color:#126354}
+#main.journey :is(#projects,#impact,#why-shastri) :is(a,button):focus-visible {
+  outline:3px solid #075c3d;
+  outline-offset:3px;
+}
+
+/* Transparent emerald over the film stills. The crop and transitions stay on the image. */
+#main #projects {
+  --field-edge:var(--page-edge);
+  scroll-margin-top:var(--phone-nav,92px);
+  background:linear-gradient(130deg,#f3fff5,#d3f4df);
+  color:var(--brand);
+}
+#main #projects .fieldwork-view::before {
+  background:linear-gradient(90deg,#ebfaee 15%,#dbf8e7f5 29%,#cdf6dcef 39%,#b8f4d176 53%,transparent 70%),
+    linear-gradient(110deg,#02b05678,#02b05615 65%,transparent);
+}
+#main #projects .fieldwork-caption h2 {
+  margin:0 0 16px;
+  font-size:clamp(42px,4.65vw,88px);
+  line-height:1.06;
+  letter-spacing:-.048em;
+}
+#main #projects .fieldwork-caption p:nth-child(3) {
+  color:#123e29;
+  max-width:35ch;
+  font-family:var(--sans);
+  line-height:1.52;
+}
+#main #projects .fieldwork-caption div {margin-top:22px;gap:10px 20px}
+#main #projects .fieldwork-caption a,#main #why-shastri .text-link {
+  display:inline-flex;align-items:center;min-height:44px;
+  color:#005b36;
+  border:0;
+  text-decoration:underline;
+  text-decoration-color:#00633762;
+  text-underline-offset:5px;
+}
+#main #projects .fieldwork-caption button,#main #projects .film-choices {
+  color:var(--brand);
+  background:linear-gradient(116deg,#ffffffcf,#effff7a8);
+  border:1px solid #ffffffdb;
+  box-shadow:0 6px 20px #03462412,inset 0 1px 0 #fff;
+  -webkit-backdrop-filter:blur(14px) saturate(130%);
+  backdrop-filter:blur(14px) saturate(130%);
+}
+#main #projects .fieldwork-caption button {min-height:46px}
+#main #projects .film-choices button[aria-pressed=true] {box-shadow:0 0 0 2px white,0 0 0 4px #008742}
+#main #projects .film-choices {gap:10px;padding:9px}
+#main #projects .fieldwork-caption button:hover {background:white}
+@media (min-width:841px) {
+  #main #projects .fieldwork-view {
+    min-height:clamp(550px,69svh,860px);
+    padding-bottom:calc(clamp(45px,5vw,90px) + clamp(50px,4.7vw,85px) + 56px);
+    align-items:flex-end;
+  }
+}
+
+/* The survey comparison and the programme totals are distinct. */
+#main #impact,#main #why-shastri {
+  scroll-margin-top:92px;
+  padding-block:clamp(48px,4.8vw,90px);
+  background:var(--ash,#f6f7f6);
+}
+#main #impact>.container {width:100%;padding-inline:var(--page-edge)}
+#main #impact h2,#main #why-shastri h2 {
+  margin:0;
+  font:400 clamp(38px,4.4vw,82px)/1.09 var(--sans);
+  letter-spacing:-.05em;
+  text-wrap:balance;
+}
+#main #impact h2 em {font-style:italic}
+#main #impact .impact-primary {gap:5vw;margin:var(--gap) 0}
+#main #impact .impact-primary .big-comparison {
+  margin:0 0 18px;
+  font-size:clamp(60px,7.4vw,142px);
+  letter-spacing:-.038em;
+  gap:.22em;
+}
+#main #impact .big-comparison span:not(.comparison-line) {padding-bottom:.21em;text-align:center}
+#main #impact .big-comparison small {font-size:.44em;margin-left:.07em;letter-spacing:0}
+#main #impact .big-comparison .comparison-line {letter-spacing:0;color:var(--river)}
+#main #impact .impact-primary>div>p:not(.eyebrow,.big-comparison),
+#main #why-shastri>div:first-child>p:not(.eyebrow) {
+  font:400 clamp(16px,1.18vw,21px)/1.55 var(--sans);
+  color:#304f43;
+  max-width:49ch;
+  text-wrap:pretty;
+}
+#main #impact .impact-primary .impact-explanation {
+  padding:clamp(86px,8vw,175px) var(--pad) var(--pad);
+  min-height:0;
+  background-image:linear-gradient(180deg,#00382208,#00311fbd 52%,#00261df2),var(--impact-photo,none);
+  color:white;
+}
+#main #impact .impact-primary .impact-explanation p:not(.eyebrow,.big-comparison) {color:white}
+#main #impact .impact-explanation h3 {font-size:clamp(25px,2.3vw,44px);margin:0 0 10px;color:white}
+#main #impact .impact-explanation .text-link {
+  display:inline-flex;
+  align-items:center;
+  padding:10px 17px;
+  margin-top:18px;
+  min-height:44px;
+  border:1px solid #ffffff85;
+  border-radius:28px;
+  background:#e2ffeb20;
+  color:white;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+#main #impact .impact-numbers,#main #why-shastri .basin-facts {
+  background:var(--panel);
+  border:0;
+  border-radius:clamp(18px,2vw,30px);
+  box-shadow:var(--rim);
+  padding:var(--pad);
+}
+#main #impact .impact-numbers {gap:var(--pad)}
+#main #impact .impact-numbers article+article {padding-left:var(--pad);border-color:var(--hair)}
+#main #impact .impact-numbers strong,#main #why-shastri .basin-facts strong {
+  color:#07583e;
+  font:450 clamp(36px,3.8vw,74px)/1.12 var(--sans);
+  letter-spacing:-.038em;
+  font-variant-numeric:proportional-nums lining-nums;
+}
+#main #impact .impact-numbers p,#main #why-shastri .basin-facts strong small {
+  color:#304f43;
+  font:400 clamp(15px,1.1vw,19px)/1.42 var(--sans);
+  letter-spacing:0;
+}
+#main #impact .impact-numbers p {margin-top:9px}
+#main #impact .source-note,#main #why-shastri .basin-facts p {
+  font:400 clamp(13px,.98vw,16px)/1.55 var(--sans);
+  margin:20px 0 0;
+  color:#486057;
+  text-wrap:pretty;
+}
+#main #impact .source-note a {text-decoration:underline;text-underline-offset:3px}
+#main #impact .impact-actions {margin:24px 0 0;gap:12px;display:flex;flex-wrap:wrap}
+#main #impact .impact-actions a,#main #shastri-film .go-on {
+  color:var(--brand);background:var(--glass);
+  border:1px solid white;box-shadow:var(--rim);
+  font:500 15px/1.4 var(--sans);min-height:48px;
+}
+#main #impact .impact-actions .go-on {background:var(--panel);border-color:var(--hair)}
+#main #impact .impact-actions a:hover,#main #shastri-film .go-on:hover {background:#d1f6de}
+
+/* Let the estuary frame the text. Keep the basin figures on one aligned axis. */
+#main #shastri-film {min-height:clamp(560px,78svh,960px)}
+#main #shastri-film .scale-section {
+  width:100%;
+  padding:clamp(92px,10svh,144px) var(--page-edge) clamp(64px,8svh,120px);
+  color:white;
+}
+#main #shastri-film::after {
+  background:radial-gradient(ellipse 64% 85% at center,#002819af,transparent 96%),linear-gradient(#06231842,#03271e67);
+}
+#main #shastri-film h2 {
+  font-size:clamp(64px,6vw,116px);
+  letter-spacing:-.05em;
+  line-height:1.02;
+  margin:0 0 20px;
+}
+#main #shastri-film .scale-section p:not(.eyebrow) {margin:0 auto;line-height:1.55;max-width:53ch}
+#main #shastri-film .go-on {margin:26px auto 0;padding:12px 22px}
+#main #why-shastri {padding-inline:var(--page-edge);padding-bottom:15px}
+#main #why-shastri h2 {font-size:clamp(34px,3.6vw,68px);margin-bottom:20px}
+#main #why-shastri .text-link {margin-top:0;padding-block:8px;font-size:14px}
+#main #why-shastri .basin-facts strong {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:baseline;
+  padding:18px 0;
+  gap:0 8px;
+  border-bottom:1px solid var(--hair);
+}
+#main #why-shastri .basin-facts strong:first-child {padding-top:0}
+#main #why-shastri .basin-facts strong small:last-child {text-align:right}
+#main #why-shastri .basin-facts strong .estimate {
+  position:static;grid-column:1/-1;
+  font-weight:500;font-size:14px;
+  color:var(--river);margin-bottom:3px;
+}
+#main #why-shastri .basin-facts p {max-width:50ch}
+@media (max-width:840px) {
+  #main.journey :is(#projects,#impact,#shastri-film,#why-shastri) {
+    --page-edge:clamp(20px,6vw,48px);
+    --pad:clamp(17px,5vw,30px);
+  }
+  #main #projects {
+    --photo:clamp(260px,75vw,492px);
+    --thumb-height:clamp(44px,13vw,72px);
+    --film-width:min(450px,100% - var(--field-edge)*2);
+    background:linear-gradient(142deg,#02b0566e 24%,#02b05628 65%,#edfaf0),#fff;
+  }
+  #main #projects .fieldwork-view {
+    align-items:flex-start;
+    padding:calc(var(--photo) * .78) var(--field-edge) calc(78px + var(--thumb-height));
+  }
+  #main #projects .fieldwork-view>img {
+    height:var(--photo);
+    -webkit-mask-image:linear-gradient(black 49%,#000c 58%,#0002 76%,transparent 82%);
+    mask-image:linear-gradient(black 49%,#000c 58%,#0002 76%,transparent 82%);
+  }
+  #main #projects .fieldwork-view::before {
+    height:var(--photo);
+    background:linear-gradient(transparent 40%,#02b05626 58%,#02b05606 80%,transparent);
+  }
+  #main #projects .fieldwork-caption p:nth-child(3) {max-width:48ch}
+  #main #projects .fieldwork-caption h2 {font-size:clamp(31px,8.8vw,50px);margin-bottom:12px}
+  #main #projects .fieldwork-caption div {margin-top:18px}
+  #main #projects .film-choices {bottom:30px;gap:8px;padding:8px}
+  #main #projects .film-choices button {height:var(--thumb-height)}
+  #main #impact,#main #why-shastri {padding-top:clamp(34px,8vw,58px);scroll-margin-top:var(--phone-nav,92px)}
+  #main #impact {padding-bottom:clamp(34px,8vw,58px)}
+  #main #impact .impact-primary {gap:24px}
+  #main #impact .impact-primary .big-comparison {font-size:clamp(54px,16vw,85px);margin-bottom:16px}
+  #main #impact .impact-primary .impact-explanation {padding-top:clamp(98px,28vw,165px)}
+  #main #impact .impact-primary>div>p:not(.eyebrow,.big-comparison),
+  #main #why-shastri>div:first-child>p:not(.eyebrow) {max-width:none}
+  #main #shastri-film {min-height:clamp(510px,72svh,730px)}
+  #main #shastri-film .scale-section {padding-block:80px 58px}
+  #main #shastri-film h2 {font-size:clamp(44px,12vw,76px);margin-bottom:16px}
+  #main #shastri-film .scale-section p:not(.eyebrow) {font-size:16px;max-width:42ch;text-wrap:pretty}
+  #main #why-shastri {grid-template-columns:minmax(0,1fr);row-gap:22px}
+  #main #why-shastri>div:first-child>p:not(.eyebrow) {margin-bottom:14px}
+  #main #why-shastri>div:first-child>p:last-of-type {margin-bottom:6px}
+}
+@media (max-width:600px) {
+  #main #projects .fieldwork-caption div {flex-direction:column;gap:4px}
+  #main #projects .fieldwork-caption button {width:100%}
+  #main #projects .fieldwork-caption a {min-height:44px}
+  #main #impact h2,#main #why-shastri h2 {font-size:clamp(31px,9.3vw,46px)}
+  #main #impact .impact-numbers {gap:0;padding-block:4px}
+  #main #impact .impact-numbers article {
+    padding:16px 0;
+    grid-template-columns:32% 1fr;
+    gap:12px;
+  }
+  #main #impact .impact-numbers article+article {padding-left:0}
+  #main #impact .impact-numbers strong {font-size:clamp(26px,8vw,36px)}
+  #main #impact .impact-numbers p {margin:0;font-size:clamp(14px,3.85vw,16px)}
+  #main #impact .impact-actions a {width:100%}
+  #main #impact .source-note,#main #why-shastri .basin-facts p {margin-top:16px;font-size:14px}
+  #main #why-shastri .basin-facts strong {padding-block:14px;font-size:clamp(30px,8.5vw,40px)}
+}
+@media (max-width:600px) and (max-height:700px) {
+  #main #projects {--photo:clamp(184px,33svh,226px);--thumb-height:44px}
+  #main #projects .fieldwork-view {padding-bottom:102px}
+  #main #projects .film-choices {bottom:18px}
+  #main #projects .fieldwork-caption p:first-child {margin-bottom:8px}
+  #main #projects .fieldwork-caption h2 {font-size:clamp(27px,8vw,34px);margin-bottom:9px}
+  #main #projects .fieldwork-caption p:nth-child(3) {font-size:15px;line-height:1.42}
+  #main #projects .fieldwork-caption div {margin-top:12px;gap:0}
+}
+@media (prefers-reduced-transparency:reduce) {
+  #main #projects .fieldwork-caption button,#main #projects .film-choices {background:#f3fff8}
+}
+
+/* One map, one toolbar. Keep the full inline controls on wider screens. */
+@media (max-width:760px) {
+  #main #basin-3d[data-valley-mode=region] {
+    --inset:var(--phone-gutter);
+    padding:calc(var(--phone-nav) + 18px) var(--inset) 28px;
+    background:radial-gradient(ellipse 78% 32% at 58% 36%,#02b0561a,transparent),var(--ash,#f6f7f6);
+  }
+  #main #basin-3d[data-valley-mode=region] .velhe-bar {
+    display:flex;flex-direction:column;
+    align-items:stretch;
+    gap:14px;margin:0;background:transparent;
+  }
+  #main #basin-3d[data-valley-mode=region] .velhe-bar>div:first-child {display:block}
+  #main #basin-3d .velhe-bar p {font-size:11px;letter-spacing:.12em;margin-bottom:6px}
+  #main #basin-3d #river-heading {
+    font:450 clamp(26px,7.7vw,38px)/1.1 var(--sans);
+    letter-spacing:-.045em;
+  }
+  #main #basin-3d .valley-mode {
+    display:grid;grid-template-columns:1fr 1fr;
+    padding:3px;background:#dfece69e;
+    border:1px solid #00572c1c;
+  }
+  #main #basin-3d .valley-mode button {font-size:14px;min-height:38px;padding:7px 10px}
+  #main #basin-3d .valley-mode button[aria-pressed=true] {background:#fff;box-shadow:0 2px 8px #103b2810}
+  #main #basin-terrain[data-basin-mobile] {display:block;overflow:visible}
+  #main #basin-terrain[data-basin-mobile] .layer-track {display:none}
+  #main #basin-terrain[data-basin-mobile] .model-stage {
+    height:clamp(205px,min(73vw,32svh),360px);
+    margin:4px 0 8px;
+  }
+  #main #basin-terrain[data-basin-mobile] .model-stage:before {bottom:6%}
+  #main #basin-terrain[data-basin-mobile] :is(.model-poster,.model-canvas) {inset:0 -3vw}
+  #main #basin-terrain[data-basin-mobile] .relief-pin {--line:12px;width:22px;height:22px}
+  #main #basin-terrain[data-basin-mobile] .relief-pin span {font-size:12px;padding:4px 8px}
+  #main #basin-terrain .basin-toolbar {
+    display:flex;align-items:center;justify-content:space-between;gap:4px;
+    border-block:1px solid var(--hair);padding-block:5px;
+  }
+  #main #basin-terrain .basin-toolbar :is(button,select) {
+    background:transparent;color:var(--brand);
+    font:500 clamp(13px,3.65vw,16px)/1.3 var(--sans);
+    min-height:44px;padding:0;border:0;
+  }
+  #main #basin-terrain .basin-toolbar label {position:relative;min-width:0}
+  #main #basin-terrain .basin-toolbar label::after {
+    content:'';position:absolute;right:4px;top:38%;
+    width:7px;height:7px;border:solid #15593e;
+    border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none;
+  }
+  #main #basin-terrain .basin-toolbar select {
+    display:block;width:100%;appearance:none;-webkit-appearance:none;padding-right:19px;
+    text-overflow:ellipsis;
+  }
+  #main #basin-terrain .basin-toolbar .basin-more {color:#006343;white-space:nowrap}
+  #main #basin-terrain .basin-zoom {display:flex;gap:5px}
+  #main #basin-terrain .basin-zoom button {
+    font:400 23px/1 var(--sans);width:44px;border-radius:50%;
+    background:#ffffffbd;border:1px solid #00572c14;box-shadow:0 3px 10px #00391b0a;
+  }
+  #main #basin-terrain:has(.model-controlbar[hidden]) :is(.basin-zoom,.basin-more) {display:none}
+  #main #basin-terrain .field-notes {padding-top:clamp(18px,2.6svh,28px)}
+  /* Hold the next button steady as the river moves between regions. */
+  #main #basin-terrain[data-basin-mobile] .field-notes {display:grid;grid-template-columns:minmax(0,1fr)}
+  #main #basin-terrain[data-basin-mobile] [data-readout] {grid-area:1/1}
+  #main #basin-terrain[data-basin-mobile] [data-readout][hidden] {
+    display:block!important;visibility:hidden;pointer-events:none;
+  }
+  #main #basin-terrain .field-notes small {font:550 11px/1.4 var(--sans);letter-spacing:.12em;margin:0 0 8px}
+  #main #basin-terrain .field-notes h3 {font-size:clamp(25px,6.9vw,36px);margin:0 0 10px}
+  #main #basin-terrain .field-notes p {
+    font:400 clamp(16px,4vw,18px)/1.48 var(--sans);
+    text-wrap:pretty;margin:0 0 18px;max-width:48ch;
+  }
+  #main #basin-terrain [data-basin-next] {
+    grid-row:2;
+    width:100%;min-height:46px;color:var(--brand);
+    background:linear-gradient(110deg,#f6ffce,#ebf38c,#adf0c6);
+    border:1px solid white;box-shadow:0 5px 16px #16452a0c;
+  }
+  #main #basin-3d[data-valley-mode=region] .velhe-links {
+    display:grid;grid-template-columns:1fr;gap:0;margin-top:16px;
+  }
+  #main #basin-3d[data-valley-mode=region] .velhe-links :is(button,a) {
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;min-height:48px;margin:0;border-color:var(--hair);color:#115f50;
+  }
+  #main #basin-terrain .basin-tools {
+    position:fixed;inset:auto 0 0;
+    width:min(100%,520px);max-width:100%;max-height:90dvh;
+    margin:0 auto;padding:20px var(--phone-gutter) calc(24px + env(safe-area-inset-bottom));
+    background:linear-gradient(145deg,#fff,#e5f6ed);
+    color:var(--brand);border:0;border-radius:24px 24px 0 0;
+    overscroll-behavior:contain;
+  }
+  #main #basin-terrain .basin-tools::backdrop {background:#05271f70}
+  #main #basin-terrain .basin-tools[open] {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+    height:fit-content;align-content:start;
+  }
+  #main #basin-terrain .basin-tools :is(header,.model-caption) {grid-column:1/-1}
+  #main #basin-terrain .basin-tools :is(.model-controlbar,.model-topline):not([hidden]) {
+    display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:46px;
+    height:auto;min-height:0;margin:0;
+  }
+  body:has(.basin-tools[open]) {overflow:hidden}
+  #main #basin-terrain .basin-tools header {display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+  #main #basin-terrain .basin-tools h3 {font:450 24px/1.2 var(--sans);margin:0;letter-spacing:-.035em}
+  #main #basin-terrain .basin-tools :is(.model-controlbar,.model-topline,.model-caption) {
+    position:static;transform:none;background:none;border:none;box-shadow:none;
+    width:100%;max-width:none;gap:8px;flex-wrap:wrap;
+    padding:0;margin:0 0 8px;backdrop-filter:none;
+  }
+  #main #basin-terrain .basin-tools button {
+    height:46px;min-height:46px;padding:9px 6px;
+    pointer-events:auto;
+    border-radius:14px;font:500 14px/1.3 var(--sans);
+    border:1px solid #174f301c;background:#ffffffb8;box-shadow:none;color:var(--brand);
+    text-align:center;text-decoration:none;white-space:normal;
+  }
+  #main #basin-terrain .basin-tools button[aria-pressed=true] {background:#bcf3d0;border-color:#128548}
+  #main #basin-terrain .basin-tools header button {flex:0 0 46px;border-radius:50%;font-size:20px}
+  #main #basin-terrain .basin-tools .model-caption {
+    margin:8px 0 0;text-align:left;white-space:normal;
+    font:400 14px/1.55 var(--sans);color:#345947;
+  }
+}
+@media (max-width:760px) and (max-height:780px) {
+  #main #basin-3d[data-valley-mode=region] {padding-top:calc(var(--phone-nav) + 12px)}
+  #main #basin-3d[data-valley-mode=region] .velhe-bar {gap:8px}
+  #main #basin-terrain[data-basin-mobile] .model-stage {height:clamp(168px,29svh,206px);margin:2px 0}
+  #main #basin-terrain .field-notes {padding-top:14px}
+  #main #basin-terrain .field-notes p {font-size:15px;line-height:1.42;margin-bottom:12px}
+}
+@media (max-width:760px) and (max-height:630px) {
+  #main #basin-terrain .field-notes h3 {margin-bottom:6px}
+  #main #basin-terrain .field-notes small {margin-bottom:5px}
+}
+
+/* Closing chapters of the light homepage. Use the reading edges of Velhe. */
+#main.journey {
+  --closing-edge:max(6vw,50% - 750px);
+  --closing-space:clamp(42px,4.7vw,88px);
+  --closing-gap:clamp(20px,2.2vw,36px);
+  --closing-glass:linear-gradient(112deg,#f9ffcefa,#eef59de8 36%,#aff3c9f2);
+  --closing-frost:linear-gradient(118deg,#ffffffed,#effbf4c9 65%,#dff5eabf);
+  --closing-rim:inset 0 1px 1px #fff,0 5px 18px #00351b0c;
+  --closing-label:550 clamp(11px,.82vw,14px)/1.45 var(--sans);
+  --closing-copy:400 clamp(16px,1.16vw,20px)/1.54 var(--sans);
+}
+#main.journey :is(.basin-link,.river-section,#basin-phases,#together>.container) {
+  width:100%;max-width:none;margin-inline:0;padding-inline:var(--closing-edge);
+}
+#main.journey :is(.basin-link,.river-section,#basin-phases,#together,.passage) .eyebrow {
+  margin:0 0 12px;font:var(--closing-label);letter-spacing:.13em;text-wrap:balance;
+}
+#main.journey :is(.basin-link,.river-section,#basin-phases) .eyebrow {color:#126354}
+#main.journey :is(#basin-map,.river-section,#basin-phases,#together) h2 {
+  margin:0 0 18px;font:400 clamp(36px,3.75vw,68px)/1.08 var(--sans);
+  letter-spacing:-.05em;text-wrap:balance;
+}
+#main.journey :is(#basin-map,#basin-phases,#together) {scroll-margin-top:var(--phone-nav,92px)}
+#main.journey :is(.river-section>div,#basin-phases)>p:not(.eyebrow),
+#main.journey #basin-map .map-reading .phase-description {
+  margin:0;color:#304f43;font:var(--closing-copy);text-wrap:pretty;
+}
+#main.journey :is(.basin-link,.river-section,#basin-phases,#together,.passage) :is(.button,.source-figure span,[data-open-basin]),
+#main.journey #basin-map .plan-buttons .button {
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:46px;padding:11px 21px;border-radius:32px;
+  font:500 clamp(14px,1.04vw,17px)/1.4 var(--sans);
+  background:var(--closing-glass);border:1px solid #ffffffd9;
+  color:var(--brand);box-shadow:var(--closing-rim);
+}
+#main.journey :is(.basin-link,#basin-phases,#together) :is(.text-link,.planning-image) {
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;border:0;padding:8px 0;
+  font:500 clamp(14px,1.04vw,17px)/1.4 var(--sans);
+  text-decoration:underline;text-underline-offset:5px;text-decoration-color:#0c674459;color:#005b36;
+}
+
+/* The last regional readout ends where the planning map begins. */
+#main.journey #basin-3d[data-valley-mode=region] {padding-bottom:0}
+#main.journey .basin-link {padding-block:0 var(--closing-space);gap:20px}
+#main.journey #basin-map {padding:var(--closing-space) 0 0;gap:var(--closing-gap) 5%}
+#main.journey #basin-map .map-reading .phase-description {min-height:0;margin-bottom:18px}
+#main.journey #basin-map .map-board {
+  margin:0;background:var(--closing-frost);border-radius:20px;
+  box-shadow:0 0 0 1px var(--hair),0 8px 26px #144d3210;overflow:hidden;
+}
+#main.journey #basin-map .map-board .plan-vector {border-radius:0;background:#fffefa91}
+#main.journey #basin-map .map-key {
+  margin:0;padding:12px 16px;gap:8px;border-top:1px solid var(--hair);
+  font:400 clamp(12px,.97vw,16px)/1.4 var(--sans);
+}
+#main.journey #basin-map .map-reading .phase-key {gap:8px}
+#main.journey #basin-map .map-reading .phase-key button {
+  min-height:48px;height:100%;gap:10px;padding:9px 12px;
+  border-radius:14px;box-shadow:inset 0 1px 1px #fff;
+}
+#main.journey #basin-map .map-reading .phase-key button:not([aria-pressed=true]):not(:hover) {
+  background:var(--closing-frost);border-color:var(--hair);
+}
+#main.journey #basin-map .plan-buttons {gap:10px 16px;margin:18px 0 0}
+#main.journey #basin-map .map-count {
+  margin:0;padding:16px 0 0;border-color:var(--hair);
+  font:400 clamp(14px,1vw,16px)/1.55 var(--sans);text-wrap:pretty;
+}
+#main.journey #basin-map .map-count a {color:var(--river)}
+#main.journey #passage .passage-actions {gap:10px 22px;align-items:center}
+#main.journey #passage .passage-actions .enlarge {min-height:44px}
+
+/* Keep every label on the cross-section uncovered. */
+#main.journey .river-section {
+  padding-block:var(--closing-space);
+  grid-template-columns:minmax(0,36fr) minmax(0,58fr);gap:6%;
+  background:var(--ash);
+}
+#main.journey .river-section .source-figure {
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  overflow:visible;background:transparent;
+}
+#main.journey .river-section .source-figure img {
+  width:100%;height:auto;object-fit:contain;border-radius:20px;
+  box-shadow:0 4px 20px #00341c0d;
+}
+#main.journey .river-section .source-figure span {
+  position:static;transform:none;min-height:44px;
+  background:var(--closing-frost);border-color:var(--hair);
+}
+#main.journey #basin-phases {
+  padding-block:var(--closing-space);background:linear-gradient(135deg,#ecf6ef,#f6f7f6 52%,#edf7f0);
+  border-block:1px solid #00542c0f;
+}
+#main.journey #basin-phases h2 em {font-style:italic}
+@media (max-width:999px) {
+  #main.journey #basin-phases>p+p:not(.eyebrow) {margin-top:14px}
+}
+#main.journey #basin-phases ol {margin:clamp(32px,3.4vw,62px) 0 var(--closing-gap)}
+#main.journey #basin-phases li small {
+  display:block;color:#116354;font:500 clamp(12px,.93vw,16px)/1.4 var(--sans);
+  letter-spacing:.035em;
+}
+#main.journey #basin-phases li h3 {
+  margin:7px 0;font:450 clamp(21px,1.75vw,33px)/1.16 var(--sans);letter-spacing:-.035em;
+}
+#main.journey #basin-phases li p {
+  font:400 clamp(15px,1.1vw,19px)/1.48 var(--sans);
+  margin:0;color:#355448;text-wrap:pretty;
+}
+#main.journey :is(#basin-phases .chapter-links,#together .together-bottom) {
+  margin:0;display:flex;align-items:center;gap:10px 22px;
+}
+@media (min-width:1000px) {
+  #main.journey #basin-phases {grid-template-rows:auto auto 1fr auto auto;align-items:start}
+  #main.journey #basin-phases>p:nth-child(3) {grid-row:1/4}
+  #main.journey #basin-phases>p:nth-child(4) {grid-column:1;grid-row:3;margin:0;max-width:37ch}
+  #main.journey #basin-phases li {padding:22px 20px 0 0}
+}
+
+/* Keep the forest and the four partnership routes together. */
+#main.journey #together {
+  padding-block:clamp(52px,6vw,110px);
+  background-image:linear-gradient(105deg,#002d1bc9,#00562f75 63%,#042e21a8),var(--closing-photo,none);
+}
+#main.journey #together>.container {gap:var(--closing-gap) 6vw}
+#main.journey #together h2 {font-size:clamp(50px,6.4vw,114px);margin:0}
+#main.journey #together h2 em {font-style:italic}
+#main.journey #together .together-heading>p:last-child {
+  margin:14px 0 0;font:400 clamp(17px,1.35vw,23px)/1.5 var(--sans);
+}
+#main.journey #together .collaborate-grid {
+  background:linear-gradient(125deg,#0c432ec7,#00351dd4),#02b05617;
+  border:1px solid #ffffff54;border-radius:24px;
+  box-shadow:inset 0 1px 0 #ffffff35,0 10px 32px #001a161c;
+  -webkit-backdrop-filter:blur(17px) saturate(125%);backdrop-filter:blur(17px) saturate(125%);
+}
+#main.journey #together .collaborate-card {
+  padding:clamp(20px,1.7vw,32px) clamp(22px,2.2vw,42px);
+  gap:6px 12px;
+}
+#main.journey #together .collaborate-card h3 {margin:0;line-height:1.16}
+#main.journey #together .collaborate-card p {
+  font:400 clamp(15px,1.08vw,19px)/1.5 var(--sans);color:#edf9ef;
+}
+#main.journey #together .together-bottom .text-link {color:white;text-decoration-color:#ffffff82}
+
+@media (max-width:850px) {
+  #main.journey {
+    --closing-edge:clamp(20px,6vw,44px);
+    --closing-space:clamp(32px,7vw,48px);
+  }
+  #main.journey #basin-map {row-gap:0}
+  #main.journey #basin-map .map-board {grid-row:3;margin-bottom:18px}
+  #main.journey #basin-map .map-reading .phase-description {margin-bottom:14px}
+  #main.journey #basin-map .map-count {margin-top:18px}
+  #main.journey #basin-map .map-reading .phase-key button {padding:8px;gap:7px;font-size:14px}
+  #main.journey .river-section {grid-template-columns:100%;gap:20px}
+  #main.journey .river-section .source-figure {max-width:620px;justify-self:center}
+  #main.journey #basin-phases ol {grid-template-columns:1fr;gap:0;margin:26px 0 20px;padding-left:7px}
+  #main.journey #basin-phases li {
+    padding:0 0 22px 22px;border:0;border-left:1px solid #96bcaa;
+  }
+  #main.journey #basin-phases li:before {left:-6px;top:3px}
+  #main.journey #basin-phases li:last-child {border-color:transparent;padding-bottom:0}
+  #main.journey #basin-phases li h3 {margin:5px 0}
+  #main.journey #basin-phases li p {max-width:46ch}
+  #main.journey #together {padding-block:clamp(40px,8vw,62px)}
+  #main.journey #together h2 {font-size:clamp(36px,9vw,58px)}
+  #main.journey #together .together-heading>p:last-child {margin-top:10px}
+  #main.journey #together .collaborate-card {padding:19px clamp(16px,5vw,28px)}
+  #main.journey ~ .site-footer .footer-bottom {flex-wrap:wrap;padding-top:14px}
+}
+@media (max-width:600px) {
+  #main.journey :is(#basin-map,.river-section,#basin-phases) h2 {font-size:clamp(29px,8.8vw,46px);margin-bottom:14px}
+  #main.journey #basin-map .map-reading>.eyebrow {font-size:clamp(10px,2.65vw,12px);letter-spacing:.09em;margin-bottom:9px}
+  #main.journey #basin-map .map-key {font-size:clamp(11px,3vw,13px);padding:10px 11px;gap:5px}
+  #main.journey #basin-map .map-key span:before {width:16px}
+  #main.journey #basin-map .map-reading .phase-key button {font-size:clamp(13px,3.55vw,15px)}
+  #main.journey #basin-map .map-reading .phase-key i {width:24px;height:24px}
+  #main.journey #basin-map .plan-buttons {display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:14px}
+  #main.journey #basin-map .plan-buttons button {font-size:clamp(13px,3.6vw,15px)}
+  #main.journey #basin-map .plan-buttons .button {padding-inline:14px}
+  #main.journey #basin-map .map-count {margin-top:16px;padding-top:14px}
+  #main.journey #passage .passage-actions {gap:4px 16px}
+  #main.journey #passage .passage-actions [data-open-basin] {font-size:14px;padding-inline:16px}
+  #main.journey :is(#basin-phases .chapter-links,#together .together-bottom) {flex-direction:column;gap:5px}
+  #main.journey :is(.basin-link,#basin-phases,#together) .button {width:100%;min-height:48px}
+  #main.journey #together .collaborate-grid {border-radius:20px}
+  #main.journey #together .collaborate-card h3 {font-size:clamp(19px,5.45vw,26px)}
+  #main.journey #together .collaborate-card>div {align-self:start;margin-top:2px}
+}
+@media (max-width:360px) {
+  #main.journey #basin-map .map-reading .phase-key button {gap:5px;padding:6px}
+  #main.journey #basin-map .map-reading .phase-key i {width:22px;height:22px}
+  #main.journey #basin-map .plan-buttons .button {padding-inline:11px}
+}
+@media (hover:hover) {
+  #main.journey :is(.basin-link,.river-section,#basin-phases,#together,.passage) :is(.button:hover,.source-figure:hover span,[data-open-basin]:hover),
+  #main.journey #basin-map .plan-buttons .button:hover {background:#cff5dd}
+}
+
+/* The Ghats appear again beneath the closing statement on each light page. */
+#app .foundation-footer {
+  --edge:max(6vw,50% - 750px);
+  --rule:1px solid #0b55352d;
+  color:#07371e;
+  padding:clamp(48px,5vw,92px) 0 calc(clamp(22px,2vw,40px) + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#f9fcfa 0%,#f6fbf6f7 30%,#f2faf1e8 57%,#e3f6eb9e 82%,#e2f7e452),
+    url('/raintree/assets/landscapes/ghats-panorama-1280.webp') center 57% /cover no-repeat;
+}
+#app .foundation-footer>.container {padding-inline:var(--edge);max-width:none}
+#app .foundation-footer .footer-top {
+  display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);
+  align-items:center;gap:4vw;padding:0 0 clamp(46px,5vw,100px);
+}
+#app .foundation-footer .eyebrow {
+  display:flex;align-items:center;gap:10px;margin:0 0 20px;
+  color:#115436;font:550 clamp(11px,.86vw,14px)/1.35 var(--sans);letter-spacing:.14em;
+}
+#app .foundation-footer .eyebrow span {width:46px;height:30px;overflow:hidden;margin-left:-3px}
+#app .foundation-footer .footer-statement h2 {
+  font:400 clamp(34px,3.65vw,60px)/1.09 var(--sans);
+  letter-spacing:-.052em;margin:0 0 26px;
+}
+#app .foundation-footer .footer-statement h2 em {color:#186f67;font-style:italic}
+#app .foundation-footer .footer-statement a {
+  display:inline-flex;align-items:center;gap:11px;min-height:48px;padding:10px 19px;
+  border:1px solid #fff;border-radius:40px;color:#073d22;
+  background:linear-gradient(115deg,#fcffd7ed,#eaf7a8df 35%,#b7f3c9e6);
+  box-shadow:inset 0 1px 1px white,0 4px 16px #10461710;
+  font:500 clamp(15px,1.1vw,18px)/1.45 var(--sans);
+}
+#app .foundation-footer .footer-links {display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;padding:0;max-width:none}
+#app .foundation-footer .footer-links h3 {
+  color:#17665b;font:550 clamp(11px,.86vw,14px)/1.45 var(--sans);letter-spacing:.14em;
+  margin:0 0 10px;text-transform:uppercase;
+}
+#app .foundation-footer .footer-links button {display:none}
+#app .foundation-footer .footer-links a {
+  display:flex;align-items:center;min-height:42px;padding:7px 0;
+  font:400 clamp(15px,1.15vw,19px)/1.4 var(--sans);color:#102f22;
+}
+#app .foundation-footer .footer-bottom {
+  display:flex;justify-content:space-between;align-items:center;gap:4px 18px;
+  padding:9px clamp(18px,2vw,38px);border-radius:23px;border:1px solid #ffffffbd;
+  background:linear-gradient(115deg,#ffffffdf,#f2fcf3d6);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  color:#3c574a;font:400 clamp(13px,.95vw,16px)/1.4 var(--sans);
+}
+#app .foundation-footer .footer-bottom>div {display:flex;width:auto;gap:clamp(14px,1.65vw,32px);order:0}
+#app .foundation-footer .footer-bottom a {
+  display:inline-flex;align-items:center;min-height:44px;font-size:inherit;color:#184632;
+}
+#app .foundation-footer .footer-bottom>a {font-weight:500}
+#app .foundation-footer .back-to-top {gap:7px;order:0}
+#app .foundation-footer :focus-visible {outline:2px solid #10543a;outline-offset:3px}
+@media (hover:hover) {
+  #app .foundation-footer a:hover {color:#006242;text-decoration:underline;text-underline-offset:5px}
+  #app .foundation-footer .footer-statement a:hover {background:#cbf7ce;text-decoration:none}
+}
+@media (max-width:1000px) {
+  #app .foundation-footer .footer-top {grid-template-columns:1fr;gap:34px}
+  #app .foundation-footer .footer-statement h2 {font-size:clamp(34px,5vw,46px)}
+  #app .foundation-footer .footer-bottom {display:grid;grid-template-columns:1fr auto}
+  #app .foundation-footer .footer-bottom>div {grid-area:2/1;gap:22px}
+  #app .foundation-footer .back-to-top {grid-area:1/2;justify-self:end}
+  #app .foundation-footer .footer-bottom>span {grid-area:2/2;margin:0}
+}
+@media (max-width:700px) {
+  #app .foundation-footer {
+    --edge:clamp(18px,6vw,36px);
+    padding-top:36px;padding-bottom:calc(18px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,#f7fbf7,#f2faf1e6 16%,#e3f6eb88 54%,#e2f7e441)
+      center bottom /100% min(56vw,300px) no-repeat,
+      url('/raintree/assets/landscapes/ghats-panorama-640.webp') center bottom /100% min(56vw,300px) no-repeat,#f7fbf7;
+  }
+  #app .foundation-footer .footer-top {gap:28px;padding-bottom:32px}
+  #app .foundation-footer .eyebrow {margin-bottom:16px}
+  #app .foundation-footer .footer-statement h2 {font-size:clamp(28px,8.5vw,42px);margin-bottom:20px}
+  #app .foundation-footer .footer-statement a {gap:9px;font-size:clamp(14px,4vw,16px);padding-inline:16px}
+  #app .foundation-footer .footer-links {display:block;border-top:var(--rule)}
+  #app .foundation-footer .footer-links section {border-bottom:var(--rule)}
+  #app .foundation-footer .footer-links h3 {margin:0}
+  #app .foundation-footer .footer-links h3 span {display:none}
+  #app .foundation-footer .footer-links button {
+    -webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;border:0;border-radius:0;
+    display:flex;align-items:center;justify-content:space-between;width:100%;padding:0;min-height:56px;
+    font:500 18px/1.3 var(--sans);letter-spacing:-.022em;color:#07371e;text-transform:none;
+  }
+  #app .foundation-footer .footer-links button::after {
+    content:'';width:28px;height:28px;border-radius:50%;
+    background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,
+      linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat,#dbefe4;
+  }
+  #app .foundation-footer .footer-links button[aria-expanded=true]::after {
+    background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,#e7f6ad;
+  }
+  #app .foundation-footer .footer-links section:not(.is-open)>div {display:none}
+  #app .foundation-footer .footer-links section>div {display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding-bottom:12px}
+  #app .foundation-footer .footer-links a {min-height:44px;font-size:clamp(14px,3.9vw,16px)}
+  #app .foundation-footer .footer-bottom {
+    grid-template-columns:1fr auto;gap:0 8px;font-size:clamp(12px,3.45vw,14px);
+    padding:6px clamp(12px,4vw,22px) 16px;border-radius:20px;
+  }
+  #app .foundation-footer .footer-bottom>div {
+    grid-area:2/1/3/-1;justify-content:space-between;gap:4px;border-top:var(--rule);
+  }
+  #app .foundation-footer .footer-bottom>span {grid-area:3/1/4/-1;margin-top:4px}
+  #app .foundation-footer .back-to-top {gap:4px}
+}
+
+/* Light preview. Keep the cinematic titles separate from reading typography. */
+#app {
+  --reading-label:clamp(11.5px,.86vw,14px);
+  --action-size:clamp(14px,1.06vw,17px);
+  --reading-size-light:clamp(16px,1.2vw,20px);
+  --light-cta:linear-gradient(112deg,#fbffd4,#edf59f 36%,#b1f1c8);
+  --light-rim:inset 0 1px 1px #fff,0 4px 16px #00351b0d;
+}
+/* Mobile WebKit sometimes composites the glass without blur during scrolling. */
+#app .site-header.floating,
+body:not(.is-home) #app .site-header,
+body.menu-open #app .site-header {
+  background:linear-gradient(115deg,#fffffffa,#f6f8f6f2 55%,#eaf8eef5);
+  border-color:#ffffffbd;
+  box-shadow:inset 0 -1px 0 #0c492419,0 5px 20px #0038170b;
+}
+body:not(.is-home) #app .site-header .header-partner {
+  background:var(--sunlight);border-color:#fff;color:var(--brand);
+}
+#app .site-header :is(.guide-launch,.menu-toggle,.header-partner,.desktop-navigation a) {
+  font-size:var(--action-size);
+}
+#app :is(.site-header,.menu-panel,.inner-page) :focus-visible {
+  outline:2px solid var(--river);outline-offset:2px;border-radius:7px;
+}
+#app .menu-panel :focus-visible,body.is-home #app .site-header:not(.floating) :focus-visible {
+  outline-color:#f7f9ad;
+}
+#app .site-header button:focus-visible {border-radius:30px}
+#app .inner-page .folio-spread,
+#app .inner-page .paper {background:var(--ash)}
+#app .inner-page .folio-spread {--spread:min(100% - 12vw,1500px)}
+#app .inner-page .paper .folio-nav {
+  margin-bottom:clamp(32px,4vw,70px);
+  border-color:var(--hair);
+}
+#app .inner-page .paper .folio-nav a {
+  color:#375749;letter-spacing:-.012em;font-size:clamp(14px,1.1vw,18px);
+}
+#app .inner-page .paper .folio-nav a[aria-current] {
+  font-weight:550;color:#005437;border-color:#0d8356;
+}
+#app .inner-page .paper .folio-nav a:hover {color:#006344}
+#app .inner-page .paper .folio-nav a:focus-visible {outline-offset:-3px}
+#app .inner-page .folio-spread .page-heading .eyebrow,
+#app .inner-page .paper .eyebrow,
+#app #main.journey :is(.eyebrow,.field-notes small,.location>span),
+#app #main.journey #projects .fieldwork-caption>p:first-child,
+#app .inner-page .paper .edition small {
+  font-size:var(--reading-label);letter-spacing:.125em;line-height:1.45;font-weight:550;
+}
+#app .inner-page .paper .eyebrow {color:#146457}
+#app .inner-page .paper :is(.story-copy,.landscape-feature,.model-returns) .eyebrow {color:var(--butter)}
+#app .inner-page .paper .model-vision .eyebrow {color:#146457}
+#app .inner-page .paper .chapter-links .text-link,
+#app #main .purpose-links .text-link,
+#app #main .map-info {font-size:var(--action-size);line-height:1.45}
+#app .inner-page .paper :is(.reading-copy,.reading-page,.section-heading,.film-feature,.contact-grid>div) > p:not(.eyebrow,.source-note,.large-copy),
+#app #main.journey :is(#why-velhe,#why-shastri)>div>p:not(.eyebrow,.source-note,.map-count) {
+  font:400 var(--reading-size-light)/1.56 var(--sans);
+  letter-spacing:-.008em;text-wrap:pretty;
+}
+#app .inner-page .paper :is(.profile-list,.brief-list,.collaborate-card) p {
+  line-height:1.55;color:#375449;
+}
+#app .inner-page .impact-section h2,
+#app .inner-page .page-cta h2 {
+  font:420 clamp(32px,4.2vw,70px)/1.1 var(--sans);
+  letter-spacing:-.047em;text-wrap:balance;
+}
+#app .inner-page .impact-section h2 em,
+#app .inner-page .page-cta h2 em,
+#app #main.journey :is(#impact,#basin-phases,.river-section,#together) h2 em {
+  font:italic 380 1em/1.1 var(--heading);
+  letter-spacing:inherit;
+}
+#app .inner-page .paper :is(.button,.resource-filters button[aria-pressed=true],.years button[aria-pressed=true]),
+#app .inner-page .page-cta .button,
+#app #main.journey #place .atlas-step,
+#app #main.journey #basin-terrain .field-notes [data-basin-next] {
+  background:var(--light-cta);color:var(--brand);border:1px solid #ffffffdc;
+  box-shadow:var(--light-rim);font-size:var(--action-size);font-weight:550;line-height:1.4;
+}
+#app .inner-page .paper .button {min-height:48px;padding:12px 22px}
+#app .inner-page .paper :is(.resource-filters,.years) button {
+  border-color:#164a363b;font-size:var(--action-size);min-height:44px;
+}
+#app .inner-page .paper :is(.resource-filters,.years) button[aria-pressed=true] {
+  border-color:#427b4f80;
+}
+#app .inner-page .paper .collaborate-card {
+  min-height:0;display:flex;flex-direction:column;justify-content:flex-start;
+  border:1px solid #15563020;border-radius:21px;background:linear-gradient(130deg,#fff,#eef9f1);
+  padding:clamp(20px,2vw,34px);
+}
+#app .inner-page .paper .collaborate-card>div {margin:0}
+#app .inner-page .paper .collaborate-card>div span {
+  font:550 13px/1.45 var(--sans);letter-spacing:.08em;color:#12644b;
+}
+#app .inner-page .paper .collaborate-card h3 {
+  font:450 clamp(21px,1.65vw,29px)/1.18 var(--sans);margin:16px 0 10px;
+}
+#app .inner-page .paper .collaborate-card p {margin:0;min-height:0;text-wrap:pretty}
+#app .inner-page .paper .collaborate-card:hover {
+  background:linear-gradient(130deg,#fbffdc,#dcf6e7);color:var(--brand);border-color:#73ad8c;
+}
+#app .inner-page #enquiry-form :is(input:not([type=checkbox]),select,textarea),
+#app .inner-page #site-search input {
+  min-height:52px;padding:12px 15px;background-color:#fff;
+  font:400 16px/1.5 var(--sans);color:var(--brand);border:1px solid #22513a52;border-radius:13px;
+}
+#app .inner-page #enquiry-form select {
+  -webkit-appearance:none;appearance:none;width:100%;height:52px;padding-right:38px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23084532' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-position:right 16px center;background-size:14px 9px;background-repeat:no-repeat;
+}
+#app .inner-page :is(#enquiry-form,#site-search) :is(input,textarea)::placeholder {color:#587165;opacity:1}
+#app .inner-page :is(#enquiry-form,#site-search) :is(input,textarea,select):focus {
+  outline:2px solid var(--river);outline-offset:2px;
+}
+#app .inner-page #enquiry-form input[type=checkbox] {accent-color:#006739;flex-shrink:0}
+#app .inner-page #enquiry-form .consent-label {min-height:44px;color:#35564a}
+#app #main #india-map :is(.arabian-title,.bay-title,.local-sea,.range-sea) {
+  font-size:clamp(10px,.85vw,14px);line-height:1.35;letter-spacing:.11em;font-weight:500;
+}
+#app #main #india-map :is(.ghats-note,.india-title,.range-state,.local-city) {
+  font-size:clamp(11.5px,1vw,16px);line-height:1.35;
+}
+#app #main #india-map .map-point span {font-size:clamp(12px,1vw,16px)}
+#app #main .model-poster .still-source {font-size:clamp(12px,.94vw,15px);line-height:1.45}
+#app #main #passage .river-track>span {font-size:12px;line-height:1.45}
+@media (max-width:760px) {
+  #app .inner-page .paper .folio-nav {
+    gap:4px 6px;margin:0 0 30px;padding-block:12px;
+  }
+  #app .inner-page .paper .folio-nav a {min-height:44px;line-height:1.28}
+  #app .inner-page .paper .folio-nav a[aria-current] {
+    border-radius:14px;background:#e1f2e7;text-decoration:none;box-shadow:inset 0 0 0 1px #08553115;
+  }
+  #app .inner-page .paper .collaborate-grid {gap:12px}
+  #app .inner-page .paper .collaborate-card h3 {margin:8px 0}
+  #app .inner-page .paper .collaborate-card {padding:18px 20px 20px}
+  #app .inner-page :is(.project-source,.intervention button.text-link) {
+    display:inline-flex;align-items:center;min-height:44px;font-size:14px;
+  }
+  #app #main #place .scale-choice button {font-size:clamp(12px,3.5vw,15px)}
+}
+@media (max-width:360px) {
+  #app .site-header :is(.guide-launch,.menu-toggle) {font-size:13px}
+  #app .inner-page .paper .folio-nav a {font-size:13px}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  #app .site-header.floating,body:not(.is-home) #app .site-header {background:var(--ash)}
+}
+
+/* Keep grouped content in its intended columns in the bundled light site. */
+@media (min-width:960px) {
+  #app .inner-page .paper :is(.profile-list,.brief-list,.story-grid) {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  #app .inner-page .paper .brief-list:is(:has(>:nth-child(2):last-child),:has(>:nth-child(4))) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  #app .inner-page .paper .brief-list:has(>:only-child) {grid-template-columns:minmax(0,70ch)}
+  #app .inner-page .paper .profile-list article {grid-template-rows:auto auto 1fr}
+  #app .inner-page .paper .profile-list article p {margin-top:14px}
+  #app .inner-page .paper .story-card {padding:clamp(22px,2vw,34px)}
+}
+@media (min-width:1240px) {
+  #app .inner-page .paper .brief-list:has(>:nth-child(4):last-child) {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+@media (min-width:761px) and (max-width:959px) {
+  #app .inner-page .paper .basin-overview {
+    flex-direction:column;align-items:stretch;gap:10px;
+  }
+  #app .inner-page .paper .basin-overview>div {flex:auto}
+  #app .inner-page .paper .brief-list:not(:has(>:only-child)) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+#app .inner-page .paper .report-links button[aria-pressed=true] {
+  color:var(--brand);background:var(--light-cta);border-color:#427b4f80;font-weight:550;
+}
+
+/* Light edition. Keep the film covers, reserve the bright tint for actions. */
+#app #beginning .front-primary {
+  background:var(--light-cta);color:var(--brand);box-shadow:var(--light-rim);
+}
+#app #beginning .front-primary:hover {background:#f5ffd7}
+#app #beginning .front-partner {
+  border-color:#ffffff57;background:#082d2580;box-shadow:none;color:white;
+}
+#app #beginning .front-partner:is(:hover,:focus-visible) {background:#083528bf}
+#app #beginning .front-index button:not([aria-pressed=true]) img {box-shadow:none}
+
+/* Keep the text controls as a fallback if the square illustration fails. */
+#main #water-source .water-art.ready .river-target span {
+  color:var(--brand);padding:5px 9px;border-radius:18px;
+  background:#ffffffed;text-shadow:none;box-shadow:0 2px 10px #0628151f;
+}
+#main #water-source .water-art.ready .river-target:is(:hover,[aria-pressed=true]) span {
+  background:#edf7a1;outline:1px solid var(--brand);
+}
+#main #water-source:not([data-cycle="2"]) :is(.river-target,.trace-options),
+#main #water-source:has(.water-art.ready) .trace-options {display:none}
+#main #water-source .water-dot {animation:none;box-shadow:0 0 0 3px #ffffff47}
+#main #water-source .water-dot[aria-pressed=true] {box-shadow:0 0 0 5px #ffffff70}
+#main #water-source .trace-hint {display:none}
+#main #water-source[data-cycle="2"] .water-art.ready .trace-hint {
+  display:block;position:absolute;inset:auto 0 0;pointer-events:none;margin:0;
+  padding:6% 4% 4%;background:linear-gradient(transparent,#032d24cc);
+  text-align:center;font:500 clamp(13px,1vw,17px)/1.4 var(--sans);color:white;
+}
+#main #water-source .cycle-text {display:grid;margin-bottom:10px}
+#main #water-source .cycle-text>div {grid-area:1/1}
+#main #water-source .cycle-text>div[hidden] {display:block!important;visibility:hidden}
+#main #what .purpose-copy {
+  background:linear-gradient(135deg,#ffffffef,#effbf2df 65%,#e2f7e8d9);
+  box-shadow:var(--light-rim);
+}
+#main #what .return-switch button:not([aria-pressed=true]) {
+  box-shadow:none;border-color:#12562d21;background:#ffffff4d;
+}
+#main #what .return-switch button:not([aria-pressed=true]):hover {background:#fff}
+#main #what .return-switch button[aria-pressed=true] {
+  background:#d2f3dc;border-color:#1073417a;box-shadow:inset 0 1px 1px white;
+}
+@media (max-width:760px) {
+  #app #main #what {background:linear-gradient(155deg,#f5faf6,#d7f4e1 44%,var(--ash))}
+  #app #main #what::after {background:linear-gradient(transparent 64%,#d7f4e1cc)}
+}
+
+/* Regional terrain. The same controls continue to drive the original scenes. */
+#main .water-guide .terrain-sheet {
+  width:min(390px,92vw);max-height:85svh;margin:auto;padding:20px;
+  border:1px solid white;border-radius:24px;color:var(--brand);
+  background:linear-gradient(120deg,#fffffffa,#effaf2f7);
+  box-shadow:0 18px 70px #032d2030;
+}
+#main .water-guide .terrain-sheet[open] {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#main .water-guide .terrain-sheet::backdrop {background:#032d203d}
+#main .water-guide .terrain-sheet header {
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;
+}
+#main .water-guide .terrain-sheet h3 {font:500 23px/1.2 var(--sans);margin:0;letter-spacing:-.03em}
+#main .water-guide .terrain-sheet button {
+  font:500 15px/1.3 var(--sans);color:var(--brand);padding:12px 8px;min-height:46px;
+  border:1px solid #06382324;background:#ffffffb8;border-radius:14px;box-shadow:none;
+}
+#main .water-guide .terrain-sheet header button {font-size:24px;padding:0;width:46px;border-radius:50%}
+#main .water-guide .terrain-sheet button:is([aria-pressed=true],:hover) {background:#d4f4de;border-color:#06754366}
+#main .water-guide .terrain-sheet :focus-visible {outline:2px solid var(--tide);outline-offset:2px}
+#main .water-guide .terrain-sheet [data-model-action=close]:nth-child(even) {grid-column:1/-1}
+@media (min-width:761px) {
+  #main .water-guide .model-topline:empty {display:none}
+  #main :is(#velhe-map,#basin-terrain) .model-controlbar {
+    padding:3px;background:#ffffffd6;border:1px solid #0848241f;box-shadow:var(--light-rim);
+  }
+  #main :is(#velhe-map,#basin-terrain) .model-controlbar button {
+    height:38px;min-width:40px;border-radius:24px;
+  }
+  #main :is(#velhe-map,#basin-terrain) .model-controlbar .terrain-more {
+    padding:0 16px;margin-left:3px;font:500 14px var(--sans);background:#e8f5ed;
+  }
+  #main :is(#velhe-map,#basin-terrain) .model-controlbar button:hover {background:#d2f3dc}
+  #main .water-guide .layer-track button:not([aria-pressed=true],:hover) {
+    background:transparent;box-shadow:none;color:#38594c;
+  }
+}
+@media (max-width:760px) {
+  #main #velhe-map .velhe-zoom {display:flex;gap:4px}
+  #main #velhe-map:not([data-scene-loaded=true]) .velhe-zoom {display:none}
+  #main #velhe-map .velhe-picker .velhe-zoom button {
+    width:42px;min-height:42px;justify-content:center;background:#ffffffd1;
+    box-shadow:var(--light-rim);border-radius:50%;font-size:21px;
+  }
+  #main #velhe-map .velhe-picker button {gap:6px;font-size:clamp(13px,3.7vw,16px)}
+  #main #velhe-map .velhe-picker .pick-layer {padding-right:0}
+  #main #velhe-map .velhe-picker .velhe-tools:before {display:none}
+}
+
+/* Keep the outcome first, and the supporting material on a softer surface. */
+#app #main #projects .film-choices {background:#ffffffa6;box-shadow:var(--light-rim)}
+#app #main #projects .film-choices button[aria-pressed=true] {
+  box-shadow:0 0 0 2px white,0 0 0 3.5px #006934;
+}
+#app #main #projects .film-choices button:not([aria-pressed=true]) {box-shadow:none}
+#app #main.journey #impact .impact-primary .impact-explanation {
+  background-color:#f0f7f2;
+  background-image:linear-gradient(180deg,#ecf8ef20,#f3faf4e8 38%,#eff8f2 82%),var(--impact-photo,none);
+  color:var(--brand);box-shadow:none;
+}
+#app #main.journey #impact .impact-explanation h3 {color:var(--brand)}
+#app #main.journey #impact .impact-explanation p {color:#305241}
+#app #main.journey #impact .impact-explanation .text-link {
+  color:var(--brand);background:#ffffff96;border-color:#0b4b252e;box-shadow:none;
+}
+#app #main.journey #impact .impact-explanation .text-link:hover {background:white}
+#app #main.journey #impact .impact-numbers,
+#app #main.journey #why-shastri .basin-facts {box-shadow:inset 0 1px 0 white}
+#app #main.journey #basin-map .map-board {box-shadow:var(--light-rim);border-color:var(--hair)}
+#app #main.journey #basin-map .phase-key button:not([aria-pressed=true],:hover) {
+  background:#ffffff78;border-color:#173d321f;box-shadow:none;
+}
+#app #main.journey #basin-map .map-count {color:#405e50;line-height:1.62}
+#app #main.journey #basin-map .map-count a {text-underline-offset:3px}
+
+/* Forest detail around the edges, with a quiet reading area over the photo. */
+#app #main.journey #together {
+  color:var(--brand);background-color:var(--ash);
+  background-image:linear-gradient(112deg,#f7faf7fc,#edf8f1eb 35%,#e4f5e8a3 89%),
+    var(--closing-photo,none);
+}
+#app #main.journey #together .collaborate-grid {
+  background:linear-gradient(125deg,#ffffffed,#f7fff9c9 80%);
+  border-color:#ffffffde;box-shadow:inset 0 1px 1px white,0 8px 32px #0b3c2110;
+}
+#app #main.journey #together :is(.collaborate-card,h2,h3) {color:var(--brand);text-shadow:none}
+#app #main.journey #together :is(h2 em,.eyebrow,.collaborate-card>div span) {color:var(--river)}
+#app #main.journey #together .collaborate-card {border-color:#16452724}
+#app #main.journey #together .collaborate-card p {color:#355746}
+#app #main.journey #together .collaborate-card:is(:hover,:focus-visible) {background:#dcf6e7ad}
+#app #main.journey #together .together-bottom .text-link {
+  color:var(--brand);text-decoration-color:#155a378c;
+}
+#app #main.journey #together a:focus-visible {outline:2px solid #126354;outline-offset:2px}
+@media (max-width:850px) {
+  #app #main.journey #together {
+    background-image:linear-gradient(#f6f7f6,#f1fbf4b8 36%,#e2f2e6ac 66%,#f5f9f6fa),
+      var(--closing-photo,none);
+  }
+}
+
+/* Navigation and linked reading pages use the same light surfaces. */
+#app #main-menu {background:var(--ash);color:var(--brand)}
+#app #main-menu::after {background:linear-gradient(125deg,#fffffffa,#f1f9f4f2 62%,#e1f6e8dc)}
+#app #main-menu .menu-panel-inner :is(p,a) {color:var(--brand);text-shadow:none}
+#app #main-menu .menu-panel-inner :is(.menu-foot,a,.eyebrow) {border-color:#174a2c26}
+#app #main-menu .menu-panel-inner :is(.eyebrow,a:hover) {color:#11665d}
+#app #main-menu .menu-mast a {background:var(--light-cta)}
+#app #main-menu :focus-visible {outline-color:var(--river)}
+#app .inner-page .paper .edition,
+#app .inner-page .impact-section,
+#app .inner-page .page-cta {
+  background:linear-gradient(115deg,#e4f4ea,#f1f7ef 68%,#f8faee);color:var(--brand);
+}
+#app .inner-page .paper .edition img {box-shadow:0 8px 20px #19372c1e}
+#app .inner-page .paper .edition :is(strong,span),
+#app .inner-page :is(.impact-section,.page-cta) :is(h2,h3,p,strong,.text-link) {color:var(--brand)}
+#app .inner-page .paper .edition small,
+#app .inner-page :is(.impact-section,.page-cta) :is(.eyebrow,h2 em,.comparison-line,.source-note a) {color:#175f57}
+#app .inner-page .impact-section :is(.impact-numbers,article,.impact-explanation) {border-color:#14472c29}
+#app .inner-page .impact-section .button {background:var(--light-cta);color:var(--brand)}
+#app #main-menu .menu-panel-inner :is(.eyebrow button,.menu-motion) {color:var(--brand)}
+#app #main-menu .menu-panel-inner .eyebrow button[aria-expanded=true] {color:#126459}
+#app #main-menu .menu-motion i {background:#c1d4c9;border-color:#759484}
+#app #main-menu .menu-motion[aria-checked=true] i {background:#176657;border-color:#176657}
+#app #main-menu .menu-motion i::after {background:white}
+#app #main #water-source .trace-hint {z-index:2}
+#main .water-guide .terrain-sheet[open],
+#main #velhe-map dialog.velhe-sheet[open] {height:fit-content;align-content:start}
+@media (max-width:760px) {
+  #main #velhe-map dialog.velhe-tools[open] {grid-auto-rows:auto;gap:9px}
+  #main #velhe-map dialog.velhe-tools button:not([aria-label=Close]) {
+    height:46px;margin:0;border:1px solid #17452b26;border-radius:13px;
+  }
+  #main #velhe-map dialog.velhe-tools .model-caption {color:#3a574a}
+  #main #velhe-map dialog.velhe-tools .model-caption a {color:var(--river)}
+  #main #velhe-map .velhe-picker .velhe-tools {color:#006343}
+}
+#main .water-guide .model-viewer dialog:is(.terrain-sheet,.velhe-tools,.basin-tools) [data-model-action] {
+  justify-content:center;text-align:center;box-shadow:none;
+}
+#main .water-guide .model-viewer dialog:is(.terrain-sheet,.velhe-tools,.basin-tools) [data-model-action]:not([hidden]) {
+  display:flex;align-items:center;background:#ffffffc9;white-space:normal;
+}
+#main .water-guide .model-viewer dialog:is(.terrain-sheet,.velhe-tools,.basin-tools) [data-model-action]:is([aria-pressed=true],:hover) {
+  background:#d4f4de;border-color:#06754366;
+}
+@media (max-width:760px) {
+  #main #velhe-3d[data-read-layers] .velhe-frame .velhe-bar {padding-top:12px}
+  #main #velhe-3d[data-read-layers] {padding-top:clamp(16px,8vw - 12px,28px)}
+}
+
+/* Leave room below the camera on the opening frame. Keep the docked bar
+   at its existing height so chapter anchors and sticky maps stay aligned. */
+@media (max-width:760px) {
+  body.is-home:not(.menu-open) #app>.site-header:not(.floating) {
+    padding-top:max(calc(env(safe-area-inset-top,0px) + 10px),clamp(26px,4svh,36px));
+  }
+  body.is-home:not(.menu-open) #app>.site-header:not(.floating) .menu-toggle {
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;gap:7px;padding:0 clamp(8px,3vw,14px);
+    border-radius:24px;border:1px solid #ffffff78;
+    background:#103b3561;color:white;
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  }
+  body.is-home:not(.menu-open) #app>.site-header:not(.floating) .menu-toggle:active {
+    background:#0a342acc;
+  }
+  #app .site-header .guide-launch {display:none}
+  #app #main-menu .menu-panel-inner>.guide-launch {
+    width:100%;min-height:56px;justify-content:space-between;
+    padding:14px 0;border-top:1px solid #174a2c26;
+    color:var(--brand);font:400 clamp(19px,5.1vw,25px)/1.25 var(--sans);
+    letter-spacing:-.035em;text-align:left;
+  }
+  #app #main-menu .guide-launch::before {order:1;margin-right:15px;color:var(--river)}
+  #app .site-header .menu-toggle[aria-expanded=true] i {height:0;border-bottom:0}
+}
+@media (max-width:340px) {
+  #app>.site-header {padding-inline:clamp(10px,4vw,14px)}
+  body.is-home:not(.menu-open) #app>.site-header:not(.floating) .menu-toggle {
+    padding-inline:8px;gap:6px;
+  }
+}
+
+/* Story navigation shares its type and paper with the main directory. */
+#app .guide {
+  --guide-row:clamp(57px,8.6svh,90px);
+  color:var(--brand);background:var(--ash);overscroll-behavior:contain;
+}
+#app .guide .guide-photos::after {
+  background:linear-gradient(100deg,#fafbf9 2%,#f7faf7fa 36%,#f6fbf3e6 55%,#eff8ed50 75%,transparent 94%);
+}
+#app .guide .guide-body {
+  width:min(86vw,1470px);padding:clamp(26px,6.5svh,86px) 0 32px;
+}
+#app .guide .guide-heading h2 {
+  margin:0;color:var(--brand);font:400 clamp(36px,4vw,64px)/1.08 var(--sans);
+  letter-spacing:-.055em;text-wrap:balance;
+}
+#app .guide .guide-heading h2 em {
+  font:inherit;font-style:italic;letter-spacing:inherit;color:var(--river);
+}
+#app .guide .guide-heading button {
+  background:#ffffffed;color:var(--brand);border:1px solid white;
+  box-shadow:var(--light-rim);display:grid;place-items:center;
+}
+#app .guide :focus-visible {outline:2px solid var(--river);outline-offset:2px}
+#app .guide .guide-body nav {
+  width:60%;max-width:860px;margin-top:clamp(24px,5svh,66px);
+}
+#app .guide .guide-body nav a {
+  display:grid;grid-template-columns:30px 1fr auto;gap:0 12px;align-items:center;
+  min-height:var(--guide-row);padding:10px 18px;margin:0;
+  font:400 clamp(21px,1.85vw,34px)/1.18 var(--sans);letter-spacing:-.036em;
+  border:0;border-top:1px solid #17442c27;color:var(--brand);
+  transition:background-color .2s ease,color .2s ease;
+  background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+#app .guide .guide-body nav small {
+  font:500 clamp(12px,.95vw,15px)/1.4 var(--sans);color:#22615b;letter-spacing:.05em;
+}
+#app .guide .guide-body nav .guide-detail {
+  color:#36594b;font:400 clamp(14px,1vw,17px)/1.35 var(--sans);
+}
+#app .guide .guide-body nav a[aria-current=step] {
+  background:linear-gradient(110deg,#f3f8b8d9,#cdf3dcbb);
+  border-color:transparent;border-radius:15px;
+}
+#app .guide .guide-body nav a[aria-current=step]+a {border-color:transparent}
+#app .guide .guide-body nav a[aria-current=step] small {color:var(--brand);font-weight:650}
+#app .guide .guide-body nav a:not([aria-current]):is(.viewing,:focus-visible) {
+  background:#ffffffab;color:var(--river);
+}
+@media(max-width:1100px) {
+  #app .guide .guide-body nav {width:76%}
+  #app .guide .guide-photos::after {background:linear-gradient(100deg,#fafbf9,#f7faf7fa 40%,#f4fbf2dc 70%,#edf7ee6b)}
+}
+@media(max-width:760px) {
+  #app .guide .guide-photos::after {
+    background:linear-gradient(150deg,#fbfcfbea,#f7fbf5e0 45%,#e8f6ece8 76%,#eef5efe0);
+  }
+  #app .guide .guide-body {
+    width:auto;max-width:560px;
+    padding:calc(clamp(26px,5svh,48px) + env(safe-area-inset-top)) var(--phone-gutter) calc(20px + env(safe-area-inset-bottom));
+  }
+  #app .guide .guide-heading h2 {font-size:clamp(27px,8.1vw,43px);max-width:14ch}
+  #app .guide .guide-body nav {width:100%;margin-top:clamp(18px,3.8svh,34px)}
+  #app .guide .guide-body nav a {
+    grid-template-columns:24px minmax(0,1fr);gap:3px 8px;
+    padding:10px 12px;min-height:clamp(64px,10.6svh,88px);
+    font-size:clamp(19px,5.1vw,24px);
+  }
+  #app .guide .guide-body nav .guide-detail {font-size:clamp(13px,3.6vw,16px)}
+  #app .guide .guide-body nav small {margin-top:2px}
+}
+@media(max-width:760px) and (max-height:670px) {
+  #app .guide .guide-body {padding-block:calc(18px + env(safe-area-inset-top)) 12px}
+  #app .guide .guide-body nav {margin-top:14px}
+  #app .guide .guide-body nav a {min-height:62px;padding:7px 8px}
+}
+@media(min-width:761px) and (max-width:930px) {
+  #app .guide .guide-body nav {width:88%}
+}
+@media(prefers-reduced-motion:reduce) {
+  #app .guide .guide-photo,#app .guide .guide-body nav a {transition:none;animation:none}
+}
+
+/* The introduction offers three shortcuts, independent of the numbered story. */
+#app .story-doors a small {display:none}
+#app .story-doors a {justify-content:flex-end}
+#app #beginning .opening-type .location {
+  font-size:clamp(11px,.88vw,14px);letter-spacing:.15em;
+}
+#app #beginning .front-actions .front-partner {
+  background:#082f2861;border-color:#ffffff80;box-shadow:none;
+}
+#app #beginning .front-actions .front-partner:is(:hover,:focus-visible) {background:#083528bd}
+#app #beginning .shelf-head :is(.clip-orb,.terrain-shortcut i) {
+  background:#0a352b52;border-color:#ffffff85;box-shadow:none;
+}
+#app #beginning .front-index button:not([aria-pressed=true])::before {background:#ffffff42}
+@media(max-width:760px) {
+  #app #beginning .front-index button {padding-top:10px}
+  #app #beginning .shelf-head {margin-bottom:clamp(12px,2svh,18px)}
+  #app #beginning .shelf-head :is(.film-link,.terrain-shortcut) {font-size:13px;gap:8px}
+  #app .journey .story-doors a:nth-child(n) {
+    min-height:clamp(248px,36svh,360px);padding-block:26px;
+  }
+  #app .journey .story-doors a strong {margin-top:0}
+  #app .journey .story-doors a span {font:400 16px/1.47 var(--sans);margin-top:10px}
+  #app .journey .story-doors a::after {background:linear-gradient(transparent 8%,#05261d50 42%,#01221ce8)}
+}
+@media(max-width:355px) {
+  #app #beginning .shelf-head :is(.film-link,.terrain-shortcut) {gap:5px}
+}
+
+/* Reading hierarchy, including labels that sit on moving footage. */
+#app #main.journey {
+  --story-label:clamp(11.5px,.9vw,14px);
+  --story-copy:clamp(16px,1.17vw,20px);
+  --story-note:clamp(13px,1vw,16px);
+  --story-ink:#305143;
+}
+#app #main.journey :is(.eyebrow,.water-head .eyebrow,.velhe-bar p,.fieldwork-caption>p:first-child) {
+  font-size:var(--story-label);letter-spacing:.11em;line-height:1.45;
+}
+#app #main.journey :is(#water-source .cycle-text p,#who .family-heading p,#what .purpose-copy>p:not(.eyebrow),#projects .fieldwork-caption p:nth-child(3),#basin-map .phase-description,#together .collaborate-card p,#basin-phases li p) {
+  font-size:var(--story-copy);line-height:1.5;text-wrap:pretty;
+}
+#app #main.journey #who .family-heading p {font-size:clamp(17px,1.68vw,29px);line-height:1.48}
+#app #main.journey #who .family-hills::after {
+  background:linear-gradient(90deg,#fff,#ffffffed 8%,#ffffff72 22%,transparent 42%);
+}
+#app #main.journey #what .purpose-copy {
+  background:linear-gradient(130deg,#fffffff2,#effbf2eb 65%,#e7f8eee6);
+  box-shadow:0 8px 24px #153d2712;
+}
+#app #main.journey #what .return-switch button:not([aria-pressed=true]) {
+  background:transparent;box-shadow:none;border-color:transparent;
+}
+#app #main.journey #what .return-switch button:is(:hover,:focus-visible) {background:#ffffffbc}
+#app #main.journey #what .return-switch button[aria-pressed=true] {
+  background:#d9f1e1;border-color:#14835654;box-shadow:none;
+}
+#app #main.journey #what .return-switch p {line-height:1.5;color:var(--story-ink)}
+#app #main.journey #place :is(.map-info,.ghats-note) {font-size:var(--story-note)}
+#app #main.journey #place .atlas-facts small {font-size:clamp(14px,1.1vw,18px)}
+#app #main.journey :is(#velhe-map,#basin-terrain) .relief-pin span {font-size:clamp(12px,1vw,16px)}
+#app #main.journey .water-guide .model-caption {font-size:var(--story-note)}
+#app #main.journey .water-guide .valley-mode button {font-size:clamp(13px,1.04vw,16px)}
+#app #main.journey :is(#velhe-map,#basin-terrain) .field-notes small {
+  font-size:var(--story-label);letter-spacing:.11em;
+}
+#app #main.journey :is(#velhe-map,#basin-terrain) .field-notes p {
+  font-size:var(--story-copy);line-height:1.52;text-wrap:pretty;
+}
+#app #main.journey #projects .fieldwork-view::before {
+  background:linear-gradient(90deg,#f7faf7 12%,#f1f9f3f7 28%,#e6f6eded 39%,#e7f5eb69 52%,transparent 68%);
+}
+#app #main.journey #projects .film-choices {box-shadow:0 4px 16px #052b1814}
+#app #main.journey #impact .big-comparison {font-variant-numeric:tabular-nums}
+#app #main.journey #impact .impact-primary .impact-explanation {
+  background-image:linear-gradient(180deg,#eff7f138,#f4faf4ed 38%,#eef5f0 78%),var(--impact-photo,none);
+}
+#app #main.journey #impact .impact-explanation .text-link {
+  border:0;border-radius:0;box-shadow:none;background:transparent;padding:7px 0;margin-top:9px;
+  color:#135c4c;text-decoration:underline;text-decoration-color:#18573f68;
+  text-underline-offset:5px;font-size:var(--action-size);
+}
+#app #main.journey #impact .impact-numbers {
+  border-radius:0;border-block:1px solid var(--hair);background:none;box-shadow:none;padding-inline:0;
+}
+#app #main.journey #impact .impact-numbers strong {font-size:clamp(31px,3.1vw,54px)}
+#app #main.journey #impact .source-note {font-size:clamp(14px,1vw,16px);line-height:1.55}
+#app #main.journey #basin-map .map-key {font-size:var(--story-note)}
+#app #main.journey #basin-map .map-board .plan-vector {font-size:28px}
+#app #main.journey #basin-map .phase-key button[aria-pressed=true] {outline:1px solid var(--phase);outline-offset:-1px}
+#app #main.journey :is(#basin-map [data-map-open].button,.basin-link>.button,.river-section .source-figure span),
+#app .foundation-footer .footer-statement a {
+  border:1px solid #12553038;color:var(--brand);background:#ffffffc9;box-shadow:none;
+}
+#app #main.journey #basin-map [data-map-open].button:hover {background:#e2f5e8}
+#app #main.journey #basin-phases li small {font-size:var(--story-note)}
+#app #main.journey #basin-phases li h3 {margin:8px 0;line-height:1.18;text-wrap:balance}
+#app #main.journey #basin-phases li::before {background:#226e60;box-shadow:0 0 0 4px #d8efe2}
+#app #main.journey #basin-phases li:first-child::before {background:#087c41;box-shadow:0 0 0 5px #c4edcb}
+#app #main.journey #together .collaborate-card h3 {
+  text-decoration:underline;text-decoration-color:#17624542;
+  text-decoration-thickness:1px;text-underline-offset:4px;
+}
+#app #main.journey #together .collaborate-card:is(:hover,:focus-visible,:active) h3 {
+  text-decoration-color:currentColor;color:#135d43;
+}
+#app #main.journey #together .collaborate-card {row-gap:10px}
+#app #main.journey #together .collaborate-card p {color:var(--story-ink)}
+@media(min-width:1000px){
+  #app #main.journey #basin-phases li {padding-top:28px;padding-right:clamp(18px,2.3vw,44px)}
+}
+@media(max-width:999px){
+  #app #main.journey #basin-phases li:not(:last-child) {padding-bottom:28px;border-color:#96bcaa}
+}
+@media(max-width:840px) {
+  #app #main.journey #projects {background:linear-gradient(#f3f9f4,#ecf7ef 48%,var(--ash))}
+  #app #main.journey #projects .fieldwork-view::before {background:none}
+  #app #main.journey #projects .fieldwork-view {
+    padding-top:calc(var(--photo) * .88);padding-bottom:calc(72px + var(--thumb-height));
+  }
+  #app #main.journey #projects .fieldwork-view>img {
+    -webkit-mask-image:linear-gradient(black 55%,#000b 68%,transparent 92%);
+    mask-image:linear-gradient(black 55%,#000b 68%,transparent 92%);
+  }
+  #app #main.journey #basin-map .map-board .plan-vector {font-size:32px}
+  #app #main.journey #basin-map .map-key {font-size:clamp(11px,3.15vw,14px)}
+}
+@media(max-width:800px) {
+  #app #main.journey #who .family-hills::after {
+    background:linear-gradient(transparent 44%,#ffffff40 59%,#ffffffba 74%,#fffffffa 89%,white);
+  }
+  #app #main.journey #who .family-heading {padding-inline:var(--phone-gutter,6vw)}
+  #app #main.journey #who .family-heading p {max-width:44ch}
+}
+@media(max-width:760px){
+  #app #main.journey #what .purpose-copy {border-radius:24px;padding:clamp(18px,5.25vw,30px)}
+  #app #main.journey #what .return-switch>div {gap:6px}
+  #app #main.journey #water-source .water-head .eyebrow {font-size:11px}
+  #app #main.journey #velhe-3d .velhe-bar h2 {text-wrap:balance}
+  #app #main.journey #velhe-map .velhe-zoom button {width:44px;min-height:44px}
+  #app #main.journey #velhe-map .velhe-picker {gap:5px}
+  #app #main.journey #velhe-map .velhe-picker button {white-space:nowrap}
+  #app #main.journey #velhe-map .velhe-figures dt {font-size:clamp(13px,3.5vw,16px)}
+  #app #main.journey #basin-terrain .field-notes p {margin-bottom:14px}
+  #app #main.journey #basin-map .map-reading>.eyebrow {font-size:11px;letter-spacing:.07em}
+  #app #main.journey #basin-map .map-board {margin-inline:-1.5vw}
+  #app #main.journey #basin-map .map-board .plan-vector {font-size:37px}
+  #app #main.journey #basin-map .map-board .phase-disc text {font-size:42px}
+  #app #main.journey #basin-map .map-reading .phase-key button {min-height:50px;font-size:14px}
+  #app #main.journey #impact .impact-numbers strong {font-size:clamp(28px,7.8vw,38px)}
+  #app #main.journey #together .collaborate-card h3 {line-height:1.25}
+}
+@media(max-width:360px){
+  #app #main.journey #velhe-map .velhe-picker {gap:2px}
+  #app #main.journey #velhe-map .velhe-picker button {gap:4px}
+  #app #main.journey #basin-map .map-key {font-size:11px}
+  #app #main.journey #basin-map .map-reading .phase-key button {padding:8px 6px;font-size:13px}
+}
+@media(max-width:355px){
+  #app #beginning .shelf-head {grid-template-columns:1fr 1fr;gap:6px}
+  #app #beginning .shelf-head .film-link {white-space:nowrap}
+}
+@media(max-width:760px) and (max-height:670px){
+  #app #main.journey #basin-terrain .field-notes p,
+  #app #main.journey #water-source .cycle-text p {font-size:15px;line-height:1.4}
+  #app #main.journey #basin-terrain .field-notes h3 {font-size:23px}
+  #app #main.journey #basin-terrain .field-notes p {margin-bottom:10px}
+  #app #main.journey #basin-terrain .field-notes {padding-top:12px}
+}
+
+/* The light edition's inner pages share the homepage type, film and controls. */
+@media screen {
+#app .inner-page {
+  --inset:max(6vw, (100vw - 1500px)/2);
+  --wash:linear-gradient(120deg,#ffffffea,#edf8f1e0 65%,#f3f7dfd6);
+  --ink:#284d3c;
+  --chapter-type:clamp(36px,3.6vw,64px);
+  --chapter-gap:clamp(50px,5vw,88px);
+  color:var(--brand);
+}
+#app .inner-page .folio-spread {
+  --title:var(--chapter-type);
+  --interval:var(--chapter-gap);
+  --measure:var(--reading-size-light);
+}
+#app .inner-page .folio-spread .page-heading.with-photo {
+  background:var(--ash);color:var(--brand);min-height:clamp(390px,37vw,650px);
+  align-items:center;padding:clamp(50px,5vw,86px) 0 clamp(56px,5.6vw,110px);
+}
+#app .inner-page .page-heading :is(.inner-reel,.page-heading-image) {
+  left:auto;width:72%;height:100%;object-position:center 48%;
+}
+#app .inner-page .folio-spread .page-heading.with-photo .page-heading-shade {
+  background:linear-gradient(to top,var(--ash),transparent 25%),
+    linear-gradient(100deg,var(--ash) 26%,#f6f7f6f7 36%,#f6f7f6dd 44%,#f6f7f600 68%);
+}
+#app .inner-page .page-heading.with-photo .container {
+  display:block;margin-inline:auto;width:var(--spread);text-align:left;
+}
+#app .inner-page .page-heading .container>* {max-width:47%;text-shadow:none}
+#app .inner-page .page-heading .container .eyebrow {
+  font:550 clamp(11px,.9vw,15px)/1.5 var(--sans);letter-spacing:.145em;
+  text-wrap:balance;margin:0 0 16px;color:var(--river);
+}
+#app .inner-page .page-heading.with-photo .container h1 {
+  font:420 clamp(46px,5.3vw,96px)/1.055 var(--heading);
+  letter-spacing:-.055em;color:var(--brand);text-wrap:balance;overflow-wrap:anywhere;
+}
+#app .inner-page .page-heading.with-photo .page-deck {
+  color:var(--ink);font:400 clamp(17px,1.38vw,24px)/1.52 var(--sans);
+  max-width:min(43%,45ch);margin:clamp(16px,1.5vw,26px) 0 0;letter-spacing:-.014em;
+}
+#app .inner-page .page-heading .inner-scene {margin-top:clamp(20px,2vw,32px)}
+#app .inner-page .page-heading .inner-scene [data-film] {
+  max-width:100%;min-height:46px;padding:11px 20px;
+  background:var(--light-cta);border:1px solid white;box-shadow:var(--float);
+  color:var(--brand);font:520 var(--action-size)/1.35 var(--sans);text-align:left;
+}
+#app .inner-page .inner-scene [data-film] i {color:#076244}
+#app .inner-page .inner-scene [data-film] small {color:#315342;border-color:#12482944}
+#app .inner-page .page-heading .media-credit {
+  right:var(--inset);top:20px;bottom:auto;left:auto;
+  color:var(--brand);background:var(--wash);border:1px solid #ffffffc9;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:var(--light-rim);border-radius:22px;padding:0 15px;
+}
+#app .inner-page .page-heading .media-credit summary {font:500 13px/1.4 var(--sans);padding:11px 0}
+#app .inner-page .page-heading .media-credit p {color:var(--ink);margin:0 0 15px;font-size:14px}
+
+/* Local navigation is distinct from the global menu. All choices stay in view. */
+#app .inner-page .paper .folio-nav {
+  border:1px solid #fff;background:linear-gradient(120deg,#fff,#eff8f0e8);
+  box-shadow:var(--light-rim),0 0 0 1px #1537250d;
+  gap:4px;padding:5px;margin:0 auto clamp(36px,4vw,66px) 0;
+  width:fit-content;max-width:100%;border-radius:30px;flex-wrap:wrap;
+}
+#app .inner-page .paper .folio-nav a {
+  padding:10px clamp(16px,1.5vw,26px);font-size:clamp(14px,1.08vw,18px);
+  min-height:44px;text-align:center;justify-content:center;
+  border:0;border-radius:24px;color:var(--ink);line-height:1.28;
+}
+#app .inner-page .paper .folio-nav a[aria-current] {
+  color:var(--brand);background:linear-gradient(110deg,#f1f7b9,#c7f3d7);
+  box-shadow:inset 0 0 0 1px #165f3012;
+}
+#app .inner-page .paper .folio-nav a:focus-visible {border-radius:22px;outline-offset:-3px}
+
+/* Continue the reading grid after a full-width interactive scene. */
+#app .inner-page>.section.container:not(.wide-relief) {
+  width:min(88%,1500px);padding-block:var(--chapter-gap);
+}
+#app .inner-page>.container.section+.container.section:not(.wide-relief) {padding-top:0}
+#app .inner-page>.container.wide-relief {padding-block:0 var(--chapter-gap)}
+#app .inner-page :is(.section-heading,.editorial-grid,.contact-grid,.film-feature,.report-browser,.reading-page,.intervention,.evidence) h2 {
+  color:var(--brand);font:420 var(--chapter-type)/1.1 var(--heading);
+  letter-spacing:-.048em;text-wrap:balance;
+}
+#app .inner-page :is(.paper,.section) :is(h1,h2,h3) em {
+  color:var(--river);font:italic 400 1em/1.09 var(--heading);letter-spacing:inherit;
+}
+#app .inner-page>.section.container :is(.section-heading,.intervention,.bioregion-card,.editorial-grid,.brief-list) .eyebrow,
+#app .inner-page .phases .eyebrow {color:var(--river);font-size:var(--reading-label);letter-spacing:.14em}
+#app .inner-page :is(.section-heading,.reading-copy,.brief-list article,.profile-list article,.bioregion-card,.intervention>div,.search-result,.reading-page)>p:not(.eyebrow,.source-note) {
+  color:var(--ink);font:400 var(--reading-size-light)/1.62 var(--sans);
+  letter-spacing:-.01em;text-wrap:pretty;max-width:64ch;
+}
+#app .inner-page :is(.brief-list,.profile-list,.bioregion-grid,.reading-copy) h3 {
+  font:470 clamp(21px,1.78vw,32px)/1.18 var(--heading);letter-spacing:-.035em;
+}
+#app .inner-page :is(.reading-copy,.reading-page) p+p {margin-top:1em}
+#app .inner-page .paper .profile-list article strong {font:500 clamp(14px,1.04vw,18px)/1.4 var(--sans);color:#1d665e}
+#app .inner-page :is(.profile-list,.brief-list,.bioregion-grid,.intervention) img {border-radius:20px}
+#app .inner-page .paper .profile-list article img {border-radius:50%;box-shadow:0 0 0 3px white,0 3px 16px #0c382014}
+#app .inner-page .paper :is(.collaborate-card,.edition,.model-returns,.report-browser [data-read]) {border-radius:24px}
+#app .inner-page .paper :is(.edition,.collaborate-card) {box-shadow:var(--light-rim);border:1px solid white}
+#app .inner-page .paper :is(.landscape-stats.inline,.basin-overview>div) {
+  padding:clamp(20px,2.8vw,42px) 1%;border-radius:22px;
+  background:var(--wash);box-shadow:var(--light-rim);border:1px solid white;
+}
+#app .inner-page .paper :is(.landscape-stats,.basin-overview) strong {color:var(--brand)}
+#app .inner-page :is(.paper,.section) .text-link:not(.landscape-feature *) {
+  font:520 var(--action-size)/1.45 var(--sans);color:#096654;
+  border-color:#2678665c;
+}
+#app .inner-page :is(.paper,.section) .source-note {color:#496256;line-height:1.55}
+#app .inner-page .section:not(.wide-relief) .button {
+  color:var(--brand);background:var(--light-cta);box-shadow:var(--light-rim);
+  font:540 var(--action-size)/1.4 var(--sans);padding:13px 23px;min-height:48px;border:1px solid white;
+}
+#app .inner-page .page-cta.section {padding-block:var(--chapter-gap)}
+#app .inner-page .page-cta .container {width:min(88%,1500px)}
+#app .inner-page .page-cta h2 {font-size:var(--chapter-type);line-height:1.12}
+
+/* Keep the next two destinations easy to scan without two extra hero panels. */
+#app .inner-page+.continuation,
+#app .inner-page+.resume {
+  width:min(88%,1500px);margin:clamp(32px,4vw,72px) auto;
+}
+#app .inner-page+.continuation {background:none;gap:clamp(14px,2vw,32px)}
+#app .inner-page+.resume,
+#app .inner-page+.continuation .resume {
+  min-height:clamp(164px,15vw,246px);background:#fff;align-items:flex-start;text-align:left;
+  padding:clamp(24px,3vw,46px);border:1px solid white;border-radius:26px;
+  color:var(--brand);box-shadow:var(--light-rim);
+}
+#app .inner-page~:is(.resume,.continuation) .resume-photo {width:60%;left:auto}
+#app .inner-page+.resume::before,
+#app .inner-page+.continuation .resume::before {
+  background:linear-gradient(105deg,#fcfefb 36%,#f6fbf3f5 51%,#f0f9efba 62%,transparent 83%);
+}
+#app .inner-page~:is(.resume,.continuation) span {
+  font:550 var(--reading-label)/1.4 var(--sans);color:var(--river);letter-spacing:.12em;max-width:65%;
+}
+#app .inner-page~:is(.resume,.continuation) strong {
+  font:430 clamp(26px,2.4vw,46px)/1.12 var(--heading);letter-spacing:-.04em;
+  margin-top:12px;max-width:64%;text-wrap:balance;
+}
+@media (hover:hover) {
+  #app .inner-page .paper .folio-nav a:not([aria-current]):hover {background:#e6f3ea;color:#004929}
+  #app .inner-page .page-heading .inner-scene [data-film]:hover,
+  #app .inner-page .section .button:hover {box-shadow:var(--float),0 5px 18px #135d2524}
+}
+@media (max-width:959px) {
+  #app .inner-page .folio-spread .page-heading.with-photo {min-height:360px;padding-block:46px 50px}
+  #app .inner-page .page-heading.with-photo .container>* {max-width:54%}
+  #app .inner-page .page-heading.with-photo .container h1 {font-size:clamp(40px,5.45vw,54px)}
+  #app .inner-page .folio-spread .page-heading.with-photo .page-heading-shade {
+    background:linear-gradient(to top,var(--ash),transparent 18%),
+      linear-gradient(100deg,var(--ash) 30%,#f6f7f6ed 48%,transparent 80%);
+  }
+  #app .inner-page .paper .folio-nav a {padding-inline:13px}
+}
+@media (max-width:760px) {
+  #app .inner-page {
+    --chapter-type:clamp(29px,8.1vw,46px);
+    --chapter-gap:clamp(38px,10vw,58px);
+    --cover-photo:clamp(220px,61vw,340px);
+  }
+  #app .inner-page .folio-spread .page-heading.with-photo {
+    min-height:0;padding:calc(var(--cover-photo)*.73) 0 24px;
+  }
+  #app .inner-page .page-heading :is(.inner-reel,.page-heading-image) {height:var(--cover-photo);width:100%}
+  #app .inner-page .folio-spread .page-heading.with-photo .page-heading-shade {
+    /* Cover the moving image even as parallax carries it below the fade. */
+    height:100%;
+    background:linear-gradient(to bottom,transparent calc(var(--cover-photo)*.25),
+      #f6f7f637 calc(var(--cover-photo)*.45),#f6f7f6e6 calc(var(--cover-photo)*.72),
+      var(--ash) calc(var(--cover-photo)*.97));
+  }
+  #app .inner-page .page-heading.with-photo .container>* {max-width:100%}
+  #app .inner-page .page-heading .container .eyebrow {font-size:11px;letter-spacing:.12em;margin-bottom:11px}
+  #app .inner-page .page-heading.with-photo .container h1 {font-size:clamp(35px,10vw,58px);letter-spacing:-.048em}
+  #app .inner-page .page-heading.with-photo .container .page-deck {font-size:clamp(16px,4.27vw,19px);margin-top:14px;max-width:48ch}
+  #app .inner-page .page-heading .media-credit {top:12px;right:4vw}
+  #app .inner-page .page-heading .media-credit summary {font-size:12px;padding:10px 0}
+  #app .inner-page .page-heading .inner-scene {margin-top:18px}
+  #app .inner-page .paper .folio-nav {width:100%;border-radius:22px;gap:3px;margin-bottom:34px}
+  #app .inner-page .paper .folio-nav a {padding:8px 4px;font-size:clamp(13px,3.55vw,16px);border-radius:17px}
+  #app .inner-page .paper .folio-nav a[aria-current] {border-radius:17px}
+  #app .inner-page .paper .section-heading {gap:16px;margin-bottom:24px}
+  #app .inner-page .section-heading .eyebrow {margin-bottom:12px}
+  #app .inner-page .section-heading h2 {margin-bottom:0}
+  #app .inner-page .paper :is(.model-returns,.collaborate-card,.edition) {border-radius:19px}
+  #app .inner-page+.continuation {grid-template-columns:1fr;gap:14px}
+  #app .inner-page+.resume,#app .inner-page+.continuation .resume {
+    padding:21px;min-height:135px;border-radius:21px;
+  }
+  #app .inner-page~:is(.resume,.continuation) span {letter-spacing:.085em;font-size:11px;max-width:72%}
+  #app .inner-page~:is(.resume,.continuation) strong {font-size:clamp(22px,6.1vw,32px);margin-top:8px;max-width:68%}
+}
+@media (min-width:641px) and (max-width:760px) {
+  #app .inner-page .paper .folio-nav {justify-content:space-evenly}
+  #app .inner-page .paper .folio-nav a {font-size:14px;padding-inline:9px}
+}
+}
+
+@media screen {
+/* Match the section width either side of full-width maps and results. */
+#app .inner-page>.container.section:not(.wide-relief),
+#app .inner-page>:is(.page-cta,.impact-section)>.container {
+  max-width:1500px;width:88%;padding-inline:0;
+}
+#app .inner-page>.section.container.wide-relief+section.container {padding-top:0}
+#app .inner-page .bioregion-card h3 {min-height:0;margin-bottom:14px}
+#app .inner-page .intervention {margin-bottom:var(--chapter-gap)}
+#app .inner-page .intervention:last-child {margin-bottom:0}
+#app .inner-page .intervention .intervention-image img {transform:scale(1.21);border-radius:0}
+#app .inner-page .intervention>div .project-source {
+  display:flex;width:fit-content;margin:0 0 14px;align-items:center;
+  font-size:var(--action-size);color:var(--river);
+}
+#app .inner-page .intervention button.text-link {
+  display:flex;width:fit-content;
+  background:var(--light-cta);color:var(--brand);border:1px solid white;
+  box-shadow:var(--light-rim);padding:12px 21px;border-radius:28px;
+}
+#app .inner-page .paper .model-returns,
+#app .inner-page .paper .model-returns .model-vision {
+  background:var(--wash);color:var(--brand);
+}
+#app .inner-page .paper .model-returns #model-watershed .eyebrow {color:var(--river)}
+#app .inner-page .paper .model-returns #model-vision em {font-style:italic}
+#app .inner-page .paper .model-returns .returns-grid {background:white;border-color:white}
+#app .inner-page .paper .model-returns .return-card {
+  min-height:clamp(208px,34cqi,310px);padding:clamp(20px,3cqi,28px);background:#f1f7ef;
+}
+#app .inner-page .paper .model-returns .return-card::after {
+  background:linear-gradient(transparent 14%,#f4faf1e6 55%,#f4faf1 85%);
+}
+#app .inner-page .paper .model-returns .return-copy :is(h3,p) {color:var(--brand);text-shadow:none}
+#app .inner-page .paper .model-returns .return-copy p {color:var(--ink);line-height:1.45}
+
+/* The photographs remain full colour above the captions. */
+#app .inner-page .paper :is(.story-card,.landscape-feature) {
+  align-items:stretch;flex-direction:column;min-height:0;background:white;
+  padding:0;border-radius:23px;box-shadow:var(--light-rim);
+}
+#app .inner-page .paper :is(.story-card,.landscape-feature)::after {content:none}
+#app .inner-page .paper :is(.story-card .story-image,.landscape-feature>div:first-child) {
+  position:relative;inset:auto;aspect-ratio:1.68;height:auto;overflow:hidden;margin:0;
+}
+#app .inner-page .paper :is(.story-card .story-image,.landscape-feature>div:first-child) img {
+  display:block;object-fit:cover;width:100%;height:100%;
+}
+#app .inner-page .paper :is(.story-copy,.landscape-feature>div:last-child) {
+  flex:1;display:flex;flex-direction:column;align-items:flex-start;
+  background:var(--wash);padding:clamp(21px,2.2vw,38px);
+  color:var(--brand);text-shadow:none;
+}
+#app .inner-page .paper :is(.story-copy,.landscape-feature) .eyebrow {color:var(--river);margin-bottom:12px}
+#app .inner-page .paper :is(.story-copy h3,.landscape-feature h2) {
+  color:var(--brand);font-size:clamp(26px,2.35vw,40px);line-height:1.14;letter-spacing:-.04em;margin-bottom:12px;
+}
+#app .inner-page .paper :is(.story-copy,.landscape-feature>div:last-child)>p:not(.eyebrow) {
+  color:var(--ink);line-height:1.5;font-size:var(--reading-size-light);
+}
+#app .inner-page .paper .landscape-feature .text-link {
+  font:520 var(--action-size)/1.4 var(--sans);color:#096654;border-color:#2678665c;
+  margin-top:auto;padding-top:18px;
+}
+#app .inner-page .paper .story-copy p:last-child {margin-top:auto}
+#app .inner-page .paper :is(.story-grid,.landscape-directory) {gap:clamp(18px,2vw,36px)}
+#app .inner-page .paper :is(.article-meta,.search-page>p,.source-note) {line-height:1.55}
+#app .inner-page .paper .resource-row {padding-block:20px}
+#app .inner-page .paper .resource-row :is(a,span) {line-height:1.45}
+#app .inner-page .paper .search-result h2 {font:450 clamp(22px,2vw,32px)/1.17 var(--heading);letter-spacing:-.03em}
+#app .inner-page .paper :is(.search-result,.resource-row) {border-color:var(--hair)}
+#app .inner-page .paper .model-returns .return-copy {text-shadow:none}
+#app .inner-page .paper .contact-regions {margin-top:var(--chapter-gap)}
+#app .inner-page .paper .three-pillars p {font-size:var(--reading-size-light);line-height:1.55}
+#app .inner-page .paper .reading-page>a[href^="mailto:"] {display:inline-flex;align-items:center;min-height:44px;color:var(--river)}
+#app .inner-page #enquiry-form :is(input:not([type=checkbox]),textarea,select) {
+  border-radius:14px;background-color:#ffffffdc;box-shadow:0 2px 6px #183c2405;
+}
+#app .inner-page .folio-spread .page-heading .media-credit[open] {background:#fafffaef}
+@media(max-width:760px) {
+  #app .inner-page .page-heading .container .eyebrow {color:#104f45}
+  #app .inner-page .paper .landscape-directory {grid-template-columns:minmax(0,1fr)}
+  #app .inner-page .intervention {gap:22px}
+  #app .inner-page .intervention>div .project-source {margin-bottom:10px}
+  #app .inner-page .wide-relief :is(#velhe-3d,#basin-3d)[data-valley-mode=region] {
+    padding-top:6px;scroll-margin-top:var(--phone-nav,64px);
+  }
+  #app .inner-page .wide-relief .velhe-bar p {font-size:11px;line-height:1.45}
+  #app .inner-page>.container.wide-relief {padding-bottom:32px}
+  #app .inner-page .paper :is(.story-copy,.landscape-feature>div:last-child) {padding:22px}
+  #app .inner-page .page-cta .container .button {margin-top:20px}
+}
+}
